@@ -28,6 +28,7 @@ from astra.tracking.astrometry import angular_separation_arcsec, sky_to_tangent
 LOGGER = logging.getLogger(__name__)
 RAD_TO_DEG = 180.0 / np.pi
 AU_PER_DAY_TO_RAD = 1.0  # angular velocity from rad/day times range in au
+_EPHEMERIS_CACHE: dict[bytes, tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
 
 
 @dataclass
@@ -150,9 +151,15 @@ def solve_cross_night_orbit(
     vx_rad = np.radians((x_obs[min(3, len(mjds) - 1)] - x_obs[0]) / span / 3600.0)
     vy_rad = np.radians((y_obs[min(3, len(mjds) - 1)] - y_obs[0]) / span / 3600.0)
 
-    earth_obs_all, _ = earth_heliocentric_ecliptic(utc_jd_to_tdb(jd_utc))
-    obs_pos_all = PALOMAR.gcrs_position_au(utc_jd_to_tdb(jd_utc))
     t_tdb_all = utc_jd_to_tdb(jd_utc)
+    cache_key = np.round(t_tdb_all, 6).tobytes()
+    if cache_key not in _EPHEMERIS_CACHE:
+        earth_obs_all, _ = earth_heliocentric_ecliptic(t_tdb_all)
+        obs_pos_all = PALOMAR.gcrs_position_au(t_tdb_all)
+        if len(_EPHEMERIS_CACHE) < 256:
+            _EPHEMERIS_CACHE[cache_key] = (earth_obs_all, vearth0, obs_pos_all)
+    else:
+        earth_obs_all, vearth0, obs_pos_all = _EPHEMERIS_CACHE[cache_key]
 
     def predict_from_state(r0: np.ndarray, v0: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Propagate a Cartesian heliocentric state with light-time correction."""

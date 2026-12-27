@@ -64,11 +64,15 @@ def make_candidate_figure(cand: dict, out_path: Path) -> bool:
                          fontsize=7)
             ax.set_xticks([])
             ax.set_yticks([])
-    fit = cand["fit"]
+    fit = cand.get("fit") or cand.get("orbit_solution")
+    fit_txt = (
+        f"v={fit['speed_arcsec_per_hour']:.1f}\"/h rms={fit['residual_rms_arcsec']:.2f}\""
+        if fit and "speed_arcsec_per_hour" in fit else
+        (f"orbit rms={fit['rms_arcsec']:.2f}\" a={fit['a_au']:.2f}au" if fit else "")
+    )
     fig.suptitle(
-        f"{cand['candidate_id']}  n={n} nights={cand['n_nights']} "
-        f"score={cand.get('rank_score', 0):.3f} "
-        f"v={fit['speed_arcsec_per_hour']:.1f}\"/h rms={fit['residual_rms_arcsec']:.2f}\"",
+        f"{cand['candidate_id']}  n={n} nights={cand.get('n_nights', 1)} "
+        f"score={cand.get('rank_score', 0):.3f} {fit_txt}",
         fontsize=10,
     )
     fig.tight_layout(rect=(0, 0, 1, 0.91))
@@ -87,9 +91,12 @@ def main() -> None:
     with Path(args.analysis).open("r", encoding="utf-8") as fh:
         data = json.load(fh)
     cands = []
-    for fld in data["fields"]:
-        cands.extend(c for c in fld["candidates"] if c["gates_passed"])
-    cands.sort(key=lambda c: -c["rank_score"])
+    for fld in data.get("fields", []):
+        cands.extend(c for c in fld.get("candidates", []) if c.get("gates_passed"))
+    for p in sorted(Path("data/processed/nyenyezi002").glob("field_*/pair_orbit_links.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        cands.extend(c for c in d.get("links", []) if c.get("status") != "known_object_match")
+    cands.sort(key=lambda c: -c.get("rank_score", 0))
     made = 0
     for c in cands[:args.top]:
         p = Path(args.out_dir) / f"{c['candidate_id']}.png"
