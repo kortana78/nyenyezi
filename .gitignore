@@ -13,6 +13,9 @@ data/processed/astra001_pilot/detections.csv
 data/processed/nyenyezi002/field_*/detections.csv
 data/processed/nyenyezi002/field_*/sbdb_field_tracks.npz
 results/NYENYEZI-002/field_selection_grid_cache.json
+data/processed/mpc/itf_tracklets_2018_2019.npz
+data/processed/mpc/*.pkl.gz
+data/raw/mpc/.itf.txt.gz.chunks/
 .env
 credentials*
 *token*

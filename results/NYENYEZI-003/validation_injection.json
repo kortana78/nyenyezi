@@ -1,0 +1,10 @@
+{
+  "n_injected": 6,
+  "n_seed_hypotheses": 47,
+  "n_candidates": 0,
+  "recovered": false,
+  "best_rms_arcsec": null,
+  "best_a_au": null,
+  "best_e": null,
+  "best_n_detections": 0
+}

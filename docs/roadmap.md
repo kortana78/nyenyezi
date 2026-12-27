@@ -12,6 +12,22 @@
 - [x] Google Colab notebook (no GPU)
 - [x] Reproducible YAML configurations and documented research log
 
+## NYENYEZI-003 status (2026-12-27, <200 MB bandwidth cap)
+
+- [x] Resumable range-parallel MPC ITF download (129 MB, SHA-256 provenance)
+      and full obs80 parsing (8,871,637 observations, 2,481,476 designations).
+- [x] Offline field-09 recovery and complete search-coverage report
+      (8 complete fields + 1 partial; 495 SHA-256-verified files, 0 mismatches).
+- [x] High-cadence cluster investigation for fields 05, 09, 13 from cached metadata.
+- [x] ITF cross-reference with ZTF detections (0 CND matches; 187 ITF tracklets
+      tested for cross-epoch links, 0 corroborated).
+- [x] Orbit-first discovery engine (admissible region, statistical ranging,
+      Bayesian posterior, uncertainty-aware multi-night consistency, Poisson
+      chance probability, null control) with 4 unit tests and injection checks.
+- [x] ITF-only same-night tracklet catalogue (163,560 tracklets, median RMS 0.108″)
+      and cross-night orbit-first search.
+- [ ] Fields 10–15 ingestion and wider-sky linkage (deferred by bandwidth cap).
+
 ## NYENYEZI-002 status (2026-12-27)
 
 - [x] Phase 1: 15 ranked ZTF ecliptic fields from real IRSA metadata, Gaia DR3

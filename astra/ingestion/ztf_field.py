@@ -39,6 +39,9 @@ def ingest_and_extract_field(
     sci_threshold_sigma: float = 2.5,
     diff_threshold_sigma: float = 3.0,
     astrometric_floor_arcsec: float = 0.35,
+    include_existing_raw: bool = False,
+    records: list | None = None,
+    offline: bool = False,
 ) -> dict[str, Any]:
     """Download and process all selected individual exposures of one field."""
     fid = int(field["rank"])
@@ -47,9 +50,10 @@ def ingest_and_extract_field(
     proc_dir = Path(proc_root) / f"field_{fid:02d}"
     raw_dir.mkdir(parents=True, exist_ok=True)
     proc_dir.mkdir(parents=True, exist_ok=True)
-    ingestor = ZTFIngestor(raw_dir, timeout=(20.0, 180.0), max_retries=5,
+    ingestor = ZTFIngestor(raw_dir, timeout=(20.0, 180.0), max_retries=6,
                            min_request_interval_s=0.6)
-    records = ingestor.query_metadata(ra, dec, jd_min, jd_max)
+    if records is None:
+        records = ingestor.query_metadata(ra, dec, jd_min, jd_max)
     # Keep only the dominant subfield identified in Phase 1, so every cutout
     # shares a common footprint and WCS reference position.
     sub = field["dominant_subfield"]
@@ -60,6 +64,30 @@ def ingest_and_extract_field(
         select_high_cadence_exposures(sub_records, max_exposures=max_exposures),
         key=lambda r: r.mid_exposure_mjd,
     )
+    # Optionally fold in every previously downloaded, manifest-verified
+    # exposure of this field (including downloads recovered from .part files)
+    # so no authentic archive observation is discarded.
+    if include_existing_raw and (raw_dir / "manifest.json").exists():
+        manifest = json.loads((raw_dir / "manifest.json").read_text(encoding="utf-8"))
+        seen = {r.obsid for r in chosen}
+        for entry in manifest.get("records", []):
+            meta = entry.get("archive_metadata") or {}
+            if not meta or entry.get("obsid") in seen:
+                continue
+            try:
+                key_rec = (int(meta["field"]), int(meta["ccdid"]), int(meta["qid"]))
+            except (KeyError, ValueError, TypeError):
+                continue
+            if key_rec != key:
+                continue
+            try:
+                from astra.core.provenance import ObservationRecord
+                rec = ObservationRecord.from_metadata_row(meta, meta.get("source_url", ""))
+            except Exception:  # noqa: BLE001 - skip stale manifest entries
+                continue
+            chosen.append(rec)
+            seen.add(rec.obsid)
+        chosen.sort(key=lambda r: r.mid_exposure_mjd)
     if len({int(np.floor(r.mid_exposure_mjd - 0.5)) for r in chosen}) < 3:
         chosen = sorted(
             select_cadence_exposures(sub_records, max_exposures=max_exposures),
@@ -78,14 +106,21 @@ def ingest_and_extract_field(
                                          size_arcsec=cutout_size_arcsec)
 
     errors = []
-    with ThreadPoolExecutor(max_workers=download_workers) as ex:
-        futs = [ex.submit(dl, rec, suffix) for rec in chosen for suffix in PRODUCTS]
-        for fut in as_completed(futs):
-            try:
-                fut.result()
-            except IngestionError as exc:
-                errors.append(str(exc))
-                LOGGER.warning("Download failed: %s", exc)
+    if not offline:
+        with ThreadPoolExecutor(max_workers=download_workers) as ex:
+            futs = [ex.submit(dl, rec, suffix) for rec in chosen for suffix in PRODUCTS]
+            for fut in as_completed(futs):
+                try:
+                    fut.result()
+                except IngestionError as exc:
+                    errors.append(str(exc))
+                    LOGGER.warning("Download failed: %s", exc)
+    else:
+        missing = [
+            f"{rec.obsid}_{suffix}" for rec in chosen for suffix in PRODUCTS
+            if not (raw_dir / f"{rec.obsid}_{suffix}").exists()
+        ]
+        errors = [f"offline mode: {len(missing)} product(s) not on disk"] if missing else []
 
     qc_rows: list[dict[str, Any]] = []
     all_dets: list[dict[str, Any]] = []

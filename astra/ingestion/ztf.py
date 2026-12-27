@@ -242,6 +242,11 @@ class ZTFIngestor:
                             if chunk:
                                 fh.write(chunk)
                                 written += len(chunk)
+                    expected = resp.headers.get("Content-Length")
+                    if expected is not None and int(expected) != written:
+                        raise IOError(f"truncated transfer: {written}/{expected} bytes")
+                    if written < 2880 or written % 2880 != 0:
+                        raise IOError(f"invalid FITS size: {written} bytes")
                     part.replace(target)
                     with self._lock:
                         self.manifest.add_file(

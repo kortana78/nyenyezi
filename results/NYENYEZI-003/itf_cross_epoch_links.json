@@ -1,0 +1,10 @@
+{
+  "elapsed_s": 102.8,
+  "seed_stats": {
+    "n_tracklets_tried": 187,
+    "n_hyps": 7548,
+    "n_prop": 346606
+  },
+  "n_candidates": 0,
+  "candidates": []
+}

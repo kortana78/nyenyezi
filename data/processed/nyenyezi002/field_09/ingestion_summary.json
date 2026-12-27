@@ -1,0 +1,21 @@
+{
+  "field_rank": 9,
+  "status": "partial_recovered_offline",
+  "ra_deg": 122.4642033217,
+  "dec_deg": 20.320516377955002,
+  "dominant_subfield": "000567/c11/q2",
+  "n_exposures": 14,
+  "n_nights": 5,
+  "baseline_days": 290.1721411999315,
+  "n_sci_detections": 11800,
+  "n_diff_detections": 2897,
+  "download_errors": [],
+  "raw_dir": "data\\raw\\nyenyezi002\\field_09",
+  "proc_dir": "data\\processed\\nyenyezi002\\field_09",
+  "provenance": {
+    "manifest_exists": true,
+    "verified": 42,
+    "mismatches": [],
+    "orphan_files": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "field_rank": 3,
+  "randomized": false,
+  "meta": {
+    "field_rank": 3,
+    "n_detections": 14803,
+    "n_diff": 2524,
+    "area_arcsec2": 810000.0
+  },
+  "n_seeds": 0,
+  "association_stats": {
+    "n_hyps": 0,
+    "n_prop": 0,
+    "n_multi": 0
+  },
+  "n_candidates": 0,
+  "elapsed_s": 1.5,
+  "candidates": []
+}

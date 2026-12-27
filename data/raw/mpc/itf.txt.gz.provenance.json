@@ -1,0 +1,12 @@
+{
+  "source": "https://minorplanetcenter.net/iau/ITF/itf.txt.gz",
+  "etag": "\"7b1b9cd-663a0ddb27aff\"",
+  "last_modified": "Sun, 27 Dec 2026 17:27:05 GMT",
+  "size_bytes": 129087949,
+  "sha256": "009626868abba21d737f24099a33980c23ea987d74941680aeaf9bfd2923dfa4",
+  "n_lines": 8927548,
+  "chunk_size": 2097152,
+  "n_chunks": 62,
+  "downloaded_utc": "2026-12-27T18:08:02.688792+00:00",
+  "local_path": "data\\raw\\mpc\\itf.txt.gz"
+}

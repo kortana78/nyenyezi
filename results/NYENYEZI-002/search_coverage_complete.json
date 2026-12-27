@@ -1,0 +1,289 @@
+{
+  "campaign": "NYENYEZI-002 / NYENYEZI-003 Priority 1",
+  "date": "2026-12-27",
+  "bandwidth_cap_mb": 200,
+  "n_fields": 15,
+  "n_fully_ingested": 8,
+  "n_partially_ingested": 1,
+  "n_not_ingested": 6,
+  "n_exposures_total": 131,
+  "n_sci_detections_total": 108853,
+  "n_diff_detections_total": 26602,
+  "n_manifest_files_verified": 495,
+  "n_manifest_mismatches": 0,
+  "fields": [
+    {
+      "field_rank": 1,
+      "status": "ok",
+      "ra_deg": 13.30447269599,
+      "dec_deg": 19.20803751152,
+      "dominant_subfield": "001598/c04/q4",
+      "n_exposures": 15,
+      "n_nights": 11,
+      "baseline_days": 414.85076379962265,
+      "n_sci_detections": 12826,
+      "n_diff_detections": 6008,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_01",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_01",
+      "provenance": {
+        "manifest_exists": true,
+        "verified": 51,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 2,
+      "status": "ok",
+      "ra_deg": 18.7564972889,
+      "dec_deg": 7.840901801806,
+      "dominant_subfield": "000449/c15/q1",
+      "n_exposures": 15,
+      "n_nights": 12,
+      "baseline_days": 413.87326390016824,
+      "n_sci_detections": 13139,
+      "n_diff_detections": 3031,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_02",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_02",
+      "provenance": {
+        "manifest_exists": true,
+        "verified": 78,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 3,
+      "status": "ok",
+      "ra_deg": 41.652639761455,
+      "dec_deg": 3.1418108707295,
+      "dominant_subfield": "000452/c06/q4",
+      "n_exposures": 15,
+      "n_nights": 14,
+      "baseline_days": 379.9829397997819,
+      "n_sci_detections": 12279,
+      "n_diff_detections": 2524,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_03",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_03",
+      "provenance": {
+        "manifest_exists": true,
+        "verified": 78,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 4,
+      "status": "ok",
+      "ra_deg": 355.3003379736,
+      "dec_deg": 11.20738193433,
+      "dominant_subfield": "000549/c06/q2",
+      "n_exposures": 15,
+      "n_nights": 11,
+      "baseline_days": 396.93324080016464,
+      "n_sci_detections": 13427,
+      "n_diff_detections": 2111,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_04",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_04",
+      "provenance": {
+        "manifest_exists": true,
+        "verified": 75,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 5,
+      "status": "ok",
+      "ra_deg": 37.21663958296,
+      "dec_deg": 15.03806268764,
+      "dominant_subfield": "000504/c14/q2",
+      "n_exposures": 12,
+      "n_nights": 6,
+      "baseline_days": 435.80671289982274,
+      "n_sci_detections": 8751,
+      "n_diff_detections": 1644,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_05",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_05",
+      "provenance": {
+        "manifest_exists": true,
+        "verified": 36,
+        "mismatches": [],
+        "orphan_files": 30
+      }
+    },
+    {
+      "field_rank": 6,
+      "status": "ok",
+      "ra_deg": 23.280880979655,
+      "dec_deg": -3.1903464090740004,
+      "dominant_subfield": "000399/c06/q2",
+      "n_exposures": 15,
+      "n_nights": 10,
+      "baseline_days": 393.99405100010335,
+      "n_sci_detections": 12348,
+      "n_diff_detections": 2588,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_06",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_06",
+      "provenance": {
+        "manifest_exists": true,
+        "verified": 45,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 7,
+      "status": "ok",
+      "ra_deg": 33.34629383366,
+      "dec_deg": 25.81995919467,
+      "dominant_subfield": "001600/c13/q2",
+      "n_exposures": 15,
+      "n_nights": 11,
+      "baseline_days": 417.8537152996287,
+      "n_sci_detections": 11150,
+      "n_diff_detections": 3011,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_07",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_07",
+      "provenance": {
+        "manifest_exists": true,
+        "verified": 45,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 8,
+      "status": "ok",
+      "ra_deg": 4.6944964542075,
+      "dec_deg": -11.25207927975,
+      "dominant_subfield": "000345/c07/q4",
+      "n_exposures": 15,
+      "n_nights": 12,
+      "baseline_days": 409.87903930014,
+      "n_sci_detections": 13133,
+      "n_diff_detections": 2788,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_08",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_08",
+      "provenance": {
+        "manifest_exists": true,
+        "verified": 45,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 9,
+      "status": "partial_recovered_offline",
+      "ra_deg": 122.4642033217,
+      "dec_deg": 20.320516377955002,
+      "dominant_subfield": "000567/c11/q2",
+      "n_exposures": 14,
+      "n_nights": 5,
+      "baseline_days": 290.1721411999315,
+      "n_sci_detections": 11800,
+      "n_diff_detections": 2897,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_09",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_09",
+      "provenance": {
+        "manifest_exists": true,
+        "verified": 42,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 10,
+      "status": "not_ingested_bandwidth_cap",
+      "n_exposures": 0,
+      "n_sci_detections": 0,
+      "n_diff_detections": 0,
+      "download_errors": [],
+      "provenance": {
+        "manifest_exists": false,
+        "verified": 0,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 11,
+      "status": "not_ingested_bandwidth_cap",
+      "n_exposures": 0,
+      "n_sci_detections": 0,
+      "n_diff_detections": 0,
+      "download_errors": [],
+      "provenance": {
+        "manifest_exists": false,
+        "verified": 0,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 12,
+      "status": "not_ingested_bandwidth_cap",
+      "n_exposures": 0,
+      "n_sci_detections": 0,
+      "n_diff_detections": 0,
+      "download_errors": [],
+      "provenance": {
+        "manifest_exists": false,
+        "verified": 0,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 13,
+      "status": "not_ingested_bandwidth_cap",
+      "n_exposures": 0,
+      "n_sci_detections": 0,
+      "n_diff_detections": 0,
+      "download_errors": [],
+      "provenance": {
+        "manifest_exists": false,
+        "verified": 0,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 14,
+      "status": "not_ingested_bandwidth_cap",
+      "n_exposures": 0,
+      "n_sci_detections": 0,
+      "n_diff_detections": 0,
+      "download_errors": [],
+      "provenance": {
+        "manifest_exists": false,
+        "verified": 0,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    },
+    {
+      "field_rank": 15,
+      "status": "not_ingested_bandwidth_cap",
+      "n_exposures": 0,
+      "n_sci_detections": 0,
+      "n_diff_detections": 0,
+      "download_errors": [],
+      "provenance": {
+        "manifest_exists": false,
+        "verified": 0,
+        "mismatches": [],
+        "orphan_files": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "field": 5,
+  "true_orbit": {
+    "a_au": 2.6,
+    "e": 0.12,
+    "i_deg": 8.0,
+    "om_deg": 219.0,
+    "w_deg": 25.0,
+    "ma_deg": 45.75
+  },
+  "n_seeds": 6,
+  "n_full_recoveries": 0,
+  "elapsed_s": 51.8,
+  "runs": [
+    {
+      "seed": 0,
+      "n_injected": 6,
+      "n_recovered": 0,
+      "n_candidates": 0,
+      "best_rms_arcsec": null,
+      "n_iod_attempts": 40,
+      "n_hyps": 47
+    },
+    {
+      "seed": 1,
+      "n_injected": 6,
+      "n_recovered": 0,
+      "n_candidates": 0,
+      "best_rms_arcsec": null,
+      "n_iod_attempts": 40,
+      "n_hyps": 44
+    },
+    {
+      "seed": 2,
+      "n_injected": 6,
+      "n_recovered": 0,
+      "n_candidates": 0,
+      "best_rms_arcsec": null,
+      "n_iod_attempts": 40,
+      "n_hyps": 45
+    },
+    {
+      "seed": 3,
+      "n_injected": 6,
+      "n_recovered": 0,
+      "n_candidates": 0,
+      "best_rms_arcsec": null,
+      "n_iod_attempts": 40,
+      "n_hyps": 46
+    },
+    {
+      "seed": 4,
+      "n_injected": 6,
+      "n_recovered": 0,
+      "n_candidates": 0,
+      "best_rms_arcsec": null,
+      "n_iod_attempts": 40,
+      "n_hyps": 47
+    },
+    {
+      "seed": 5,
+      "n_injected": 6,
+      "n_recovered": 0,
+      "n_candidates": 0,
+      "best_rms_arcsec": null,
+      "n_iod_attempts": 40,
+      "n_hyps": 45
+    }
+  ]
+}

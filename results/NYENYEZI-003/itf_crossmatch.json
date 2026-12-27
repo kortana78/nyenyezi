@@ -1,0 +1,15 @@
+{
+  "n_ztf_detections": 135913,
+  "n_ztf_diff_detections": 26747,
+  "n_itf_near_field_observations": 3373,
+  "n_itf_i41_observations": 7195,
+  "n_cnd_matches": 0,
+  "n_matched_itf_designations": 0,
+  "matched_designations": [],
+  "n_exact_matches_le_2arcsec_30s": 0,
+  "cnd_criteria": {
+    "dt_s": 60.0,
+    "sep_arcsec": 5.0
+  },
+  "matches": []
+}

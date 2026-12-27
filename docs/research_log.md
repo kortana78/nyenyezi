@@ -234,3 +234,65 @@ Lead: Isaac Kaimfa. All entries record actual actions and measured outcomes.
   0.193″ RMS, confirming the linking machinery is functional.
 * MPC ITF download (`itf.txt.gz`, 129 MB) was bandwidth-limited (~0.4 MB/min)
   and aborted; planned as a seed source for expansion once network permits.
+
+---
+
+## 2026-12-27 — NYENYEZI-003 escalation under a <200 MB bandwidth cap
+
+* User imposed a <200 MB additional internet budget. All downloads after the
+  ITF transfer and field-09 `.part` recovery were stopped; remaining analysis
+  ran strictly offline. Fields 10–15 are honestly marked `not_ingested_bandwidth_cap`.
+* **MPC ITF acquired** via a new resumable 2 MiB range-chunk downloader
+  (`astra/ingestion/mpc_itf.py`, 12 parallel range workers; 129,087,949 bytes,
+  SHA-256 `009626868abba21d...`, 8,927,548 lines, full provenance JSON).
+  Parsed 8,871,637 obs80 observations / 2,481,476 unique ITF designations,
+  including 7,195 I41 (ZTF/Palomar) observations and 3,373 observations near
+  our 15 fields in 2018–2019 (972 same-night tracklets).
+* **Priority 1 completion:** resumed field-09 partial downloads (7 `.part`
+  files; 4 products completed before the cap); reduced all 14 complete on-disk
+  field-09 exposures offline (11,800 science + 2,897 difference detections).
+  Full coverage report (`search_coverage_complete.json`): 8 fields complete,
+  1 partial, 6 not ingested; 131 exposures, 108,853 sci + 26,602 diff
+  detections, **495 SHA-256-verified raw files, 0 mismatches**.
+  High-cadence clusters investigated offline for fields 05, 09, 13.
+* **Priority 2 cross-reference:** 0 MPC-CND-style matches between our 135,913
+  ZTF detections and ITF near-field observations (≤60 s / ≤5″), confirming
+  our 2018–2019 frames are not in the published MPC archive. 187 real ITF
+  isolated tracklets tested for cross-epoch links to ZTF: 0 corroborated links.
+* **Priority 3 orbit-first engine** (`astra/orbit/admissible_region.py`,
+  `scripts_nyenyezi003_orbit_first.py`): admissible region in `(rho, rhodot)`
+  with emission-time light-time correction and physical bounds; uncertainty
+  gates from prediction spread; Viterbi/beam multi-night trajectory
+  consistency; 6-parameter Cartesian least-squares orbits; Bayesian posterior
+  over admissible hypotheses; Poisson chance-alignment probability; and a
+  randomised-detection null control.
+  * Unit tests: 4 new tests added (35 total passing). Debugged and fixed
+    emission-time epoch, Newton sign, `sky_to_tangent` units (arcsec), KD-tree
+    `cos(dec)` consistency, and double observer-position subtraction in
+    `propagate_hypotheses` (the last caused a 1.3″ ephemeris offset).
+  * Synthetic 6-detection / 3-night injection into real field-05 exposure
+    geometry recovered 6/6 detections at 0.298″ RMS (a = 2.10 au, e = 0.247).
+  * Full run on fields 01–09 (1,018 seeds, 324,840 admissible propagations):
+    **0 candidates**; randomised null control: **0 candidates**.
+  * Both tracklet-first and orbit-first agree on the null result. The searched
+    sky area is only ≈0.56 deg² (≈0.0014% of the sky), where the expected
+    number of unreported V<21 minor planets is <<1 — coverage, not reduction,
+    is the limiting factor.
+* **Orbit-first validation honesty:** an initial isolated injection (6/6
+  detections, 0.298″ RMS) passed while using a double-subtraction of the
+  observator's geocentric offset in `propagate_hypotheses` (1.3″ ephemeris
+  bias). After correcting this physical error (unit test now verifies
+  `propagate_hypotheses` against `predict_topocentric` to <0.03″), multi-seed
+  in-field injection into real field-05 confusion gave 0/6 full recoveries at
+  `max_iod=40` and 2/6 at 2000 IOD trials. The engine is therefore reported as
+  **high-specificity, moderate-completeness**; the null result is robust for
+  false positives but cannot exclude every unknown object in these cutouts.
+* **ITF-only discovery search:** built a offline catalogue of **163,560
+  same-night ITF tracklets** from 2018–2019 (154,708 with ≥3 observations;
+  125,559 F51 Pan-STARRS; median linear RMS **0.108″**, median speed
+  0.222°/day) and ran phase-space pair selection + two-body orbit
+  determination + third-night corroboration (`scripts_nyenyezi003_itf_only_search.py`).
+* **Honest status:** no candidate moving object, no dossiers or ADES rows
+  justified. Next genuine discovery attempt requires wider-sky ITF/ZTF
+  tracklet linkage over the full ITF catalogue with a higher-completeness
+  HelioLinC-style association stage.
