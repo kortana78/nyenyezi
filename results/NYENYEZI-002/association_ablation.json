@@ -1,0 +1,154 @@
+{
+  "dataset": "data\\processed\\astra001\\detections.csv",
+  "n_detections": 83018,
+  "n_exposures": 29,
+  "ground_truth": {
+    "matched_detections": {
+      "37358": "52035",
+      "40226": "52035",
+      "43125": "52035",
+      "9240": "285862",
+      "11829": "285862",
+      "60001": "45258",
+      "62567": "45258"
+    },
+    "n_same_object_pairs": 5,
+    "designations": [
+      "285862",
+      "45258",
+      "52035"
+    ]
+  },
+  "config_full_v2": {
+    "min_detections": 3,
+    "min_exposures": 3,
+    "min_nights_for_cross_night": 2,
+    "min_time_baseline_hours": 0.3,
+    "max_pair_dt_days": 0.35,
+    "min_pair_dt_hours": 0.3,
+    "min_speed_deg_per_day": 0.06,
+    "max_speed_deg_per_day": 1.5,
+    "pair_motion_sigma": 4.0,
+    "min_pair_motion_arcsec": 2.0,
+    "association_sigma": 3.0,
+    "accel_allowance_deg_per_day2": 0.15,
+    "max_consensus_gap_days": 1.0,
+    "max_association_radius_arcsec": 15.0,
+    "max_neighbours": 3,
+    "max_combinations": 8,
+    "vel_bin_arcsec_per_day": 60.0,
+    "max_seeds_per_vel_bin": 3,
+    "max_promising": 4000,
+    "max_residual_rms_arcsec": 1.8,
+    "max_reduced_chi2": 3.0,
+    "max_point_residual_sigma": 4.0,
+    "min_static_delta_chi2": 25.0,
+    "quad_min_points": 4,
+    "quad_min_baseline_days": 0.03,
+    "quad_delta_chi2_min": 9.0,
+    "accel_max_deg_per_day2": 2.0,
+    "max_mag_scatter": 0.6,
+    "fwhm_consistency_sigma": 4.0,
+    "reject_bad_qc": true,
+    "enable_conflict_resolution": true,
+    "enable_merging": true,
+    "enable_cross_night": true,
+    "enable_pair_motion_gate": true,
+    "enable_time_dependent_radius": true,
+    "enable_quadratic": true,
+    "enable_photometric_qc": true,
+    "enable_multi_neighbour": true
+  },
+  "results": [
+    {
+      "name": "ASTRA-001 baseline (3-point linear)",
+      "n_tracklets": 3730,
+      "n_known_object_tracklets": 1,
+      "purity": 0.00026809651474530834,
+      "n_ground_truth_pairs": 5,
+      "n_recovered_ground_truth_pairs": 3,
+      "pair_recall": 0.6,
+      "elapsed_s": 51.26
+    },
+    {
+      "name": "V2 full",
+      "n_tracklets": 232,
+      "n_known_object_tracklets": 1,
+      "purity": 0.004310344827586207,
+      "n_ground_truth_pairs": 5,
+      "n_recovered_ground_truth_pairs": 3,
+      "pair_recall": 0.6,
+      "elapsed_s": 37.58
+    },
+    {
+      "name": "ablate: no pair-motion gate",
+      "n_tracklets": 232,
+      "n_known_object_tracklets": 1,
+      "purity": 0.004310344827586207,
+      "n_ground_truth_pairs": 5,
+      "n_recovered_ground_truth_pairs": 3,
+      "pair_recall": 0.6,
+      "elapsed_s": 39.51
+    },
+    {
+      "name": "ablate: no time-dependent radius",
+      "n_tracklets": 233,
+      "n_known_object_tracklets": 1,
+      "purity": 0.004291845493562232,
+      "n_ground_truth_pairs": 5,
+      "n_recovered_ground_truth_pairs": 3,
+      "pair_recall": 0.6,
+      "elapsed_s": 37.07
+    },
+    {
+      "name": "ablate: no quadratic fit",
+      "n_tracklets": 232,
+      "n_known_object_tracklets": 1,
+      "purity": 0.004310344827586207,
+      "n_ground_truth_pairs": 5,
+      "n_recovered_ground_truth_pairs": 3,
+      "pair_recall": 0.6,
+      "elapsed_s": 33.81
+    },
+    {
+      "name": "ablate: no photometric QC",
+      "n_tracklets": 946,
+      "n_known_object_tracklets": 1,
+      "purity": 0.0010570824524312897,
+      "n_ground_truth_pairs": 5,
+      "n_recovered_ground_truth_pairs": 3,
+      "pair_recall": 0.6,
+      "elapsed_s": 124.82
+    },
+    {
+      "name": "ablate: no conflict resolution",
+      "n_tracklets": 275,
+      "n_known_object_tracklets": 1,
+      "purity": 0.0036363636363636364,
+      "n_ground_truth_pairs": 5,
+      "n_recovered_ground_truth_pairs": 3,
+      "pair_recall": 0.6,
+      "elapsed_s": 24.34
+    },
+    {
+      "name": "ablate: single neighbour",
+      "n_tracklets": 232,
+      "n_known_object_tracklets": 1,
+      "purity": 0.004310344827586207,
+      "n_ground_truth_pairs": 5,
+      "n_recovered_ground_truth_pairs": 3,
+      "pair_recall": 0.6,
+      "elapsed_s": 29.43
+    },
+    {
+      "name": "V2 with min_detections=4",
+      "n_tracklets": 0,
+      "n_known_object_tracklets": 0,
+      "purity": 0.0,
+      "n_ground_truth_pairs": 5,
+      "n_recovered_ground_truth_pairs": 0,
+      "pair_recall": 0.0,
+      "elapsed_s": 7.56
+    }
+  ]
+}

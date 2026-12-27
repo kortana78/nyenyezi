@@ -1,0 +1,84 @@
+# ASTRA-001: Recovery of Known Asteroids from Public ZTF Observations
+# All numerical thresholds are declared here to keep experiments reproducible.
+
+experiment:
+  id: ASTRA-001
+  title: Recovery of Known Asteroids from Public ZTF Observations
+  lead: Isaac Kaimfa
+  seed: 20260411
+  description: >
+    Fixed-position repeated ZTF public imaging of a single sky field, used to
+    test source extraction, within-night moving-object tracklet association and
+    uncertainty-aware cross-identification against JPL small-body ephemerides.
+
+ingestion:
+  # Targeted recovery field selected from JPL Horizons ephemerides of known
+  # numbered main-belt asteroids: (45258) 1999 YG18, (52035) 2002 PS43 and
+  # (285862) 2001 HM48 are predicted to pass within 0.25 deg of this position.
+  ra_deg: 253.834
+  dec_deg: 8.683
+  obsjd_min: 2458190.0
+  obsjd_max: 2458250.0
+  max_infobits: 33554432
+  cutout_size_arcsec: 1800.0
+  products: [sciimg.fits, mskimg.fits]
+  request_timeout_s: [15, 120]
+  max_retries: 4
+  backoff_base_s: 2.0
+  min_request_interval_s: 0.5
+  raw_dir: data/raw/astra001_target
+
+preprocessing:
+  background_box_size: 64
+  background_filter_size: 4
+  saturation_threshold: 50000.0  # ZTF SATURATE ~ 50487 ADU
+  cosmic_ray_threshold_sigma: 8.0
+  edge_margin_pix: 8
+
+detection:
+  detector: sep
+  detection_threshold_sigma: 2.5
+  analysis_threshold_sigma: 1.5
+  min_area_pix: 2
+  deblend_nthresh: 32
+  deblend_cont: 0.005
+  max_snr: null
+  max_fwhm_pix: 12.0
+  min_fwhm_pix: 0.5
+  # ZTF SCAMP astrometric residuals reach ~0.7 arcsec (ZSDS INFOBITS bit 19);
+  # a 0.35 arcsec systematic floor avoids overconfident chi-squared rejection
+  # of faint (SNR ~ 10) centroids whose error exceeds the ideal Gaussian model.
+  astrometric_floor_arcsec: 0.35
+
+tracking:
+  ransac_iterations: 2000
+  ransac_tolerance_arcsec: 3.0
+  ransac_min_inliers: 3
+  min_observations_per_tracklet: 3
+  min_time_baseline_hours: 0.2
+  max_time_baseline_days: 0.6
+  max_residual_rms_arcsec: 2.5
+  max_angular_speed_deg_per_day: 1.0
+  min_angular_speed_deg_per_day: 0.02
+  chi2_dof_max: 4.0
+  # Association radius accounts for positional uncertainty plus motion over
+  # the time gap between two detections.
+  association_sigma: 3.0
+
+classification:
+  test_size: 0.3
+  n_estimators: 200
+  max_depth: 8
+  min_samples_leaf: 3
+  group_by: exposure
+
+crossmatch:
+  # Coarse two-body prefilter radius (deg) before authoritative Horizons check.
+  prefilter_radius_deg: 5.0
+  # Final positional tolerance (arcsec): ZTF astrometry + ephemeris + orbit error
+  match_radius_arcsec: 5.0
+  horizons_cache_dir: data/processed/horizons_cache
+  sbdb_elements_path: data/raw/sbdb_mba_H16.json
+
+reporting:
+  output_dir: results/ASTRA-001

@@ -1,0 +1,25 @@
+# Large astronomical data and private credentials
+data/raw/**/*.fits
+data/raw/**/*.fits.fz
+data/raw/**/*.part
+data/raw/**/*.gz
+*.jsonl
+data/raw/sbdb_*.json
+# Derived large catalogues (reproducible from public FITS cutouts)
+data/processed/astra001/detections.csv
+data/processed/astra001/tracklets.json
+data/processed/astra001/tracklets_matched.json
+data/processed/astra001_pilot/detections.csv
+data/processed/nyenyezi002/field_*/detections.csv
+data/processed/nyenyezi002/field_*/sbdb_field_tracks.npz
+results/NYENYEZI-002/field_selection_grid_cache.json
+.env
+credentials*
+*token*
+
+# Python / notebooks
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/

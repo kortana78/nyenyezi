@@ -1,0 +1,80 @@
+{
+  "phase": 2,
+  "fields": [
+    {
+      "field_rank": 1,
+      "status": "ok",
+      "ra_deg": 13.30447269599,
+      "dec_deg": 19.20803751152,
+      "dominant_subfield": "001598/c04/q4",
+      "n_exposures": 12,
+      "n_nights": 8,
+      "baseline_days": 422.8828356000595,
+      "n_sci_detections": 9957,
+      "n_diff_detections": 4570,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_01",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_01"
+    },
+    {
+      "field_rank": 2,
+      "status": "ok",
+      "ra_deg": 18.7564972889,
+      "dec_deg": 7.840901801806,
+      "dominant_subfield": "000449/c15/q1",
+      "n_exposures": 12,
+      "n_nights": 6,
+      "baseline_days": 401.9693749998696,
+      "n_sci_detections": 10336,
+      "n_diff_detections": 1793,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_02",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_02"
+    },
+    {
+      "field_rank": 3,
+      "status": "ok",
+      "ra_deg": 41.652639761455,
+      "dec_deg": 3.1418108707295,
+      "dominant_subfield": "000452/c06/q4",
+      "n_exposures": 12,
+      "n_nights": 6,
+      "baseline_days": 354.0586341996677,
+      "n_sci_detections": 9702,
+      "n_diff_detections": 1565,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_03",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_03"
+    },
+    {
+      "field_rank": 4,
+      "status": "ok",
+      "ra_deg": 355.3003379736,
+      "dec_deg": 11.20738193433,
+      "dominant_subfield": "000549/c06/q2",
+      "n_exposures": 12,
+      "n_nights": 6,
+      "baseline_days": 461.8009259002283,
+      "n_sci_detections": 10717,
+      "n_diff_detections": 1554,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_04",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_04"
+    },
+    {
+      "field_rank": 5,
+      "status": "ok",
+      "ra_deg": 37.21663958296,
+      "dec_deg": 15.03806268764,
+      "dominant_subfield": "000504/c14/q2",
+      "n_exposures": 12,
+      "n_nights": 6,
+      "baseline_days": 435.80671289982274,
+      "n_sci_detections": 8751,
+      "n_diff_detections": 1644,
+      "download_errors": [],
+      "raw_dir": "data\\raw\\nyenyezi002\\field_05",
+      "proc_dir": "data\\processed\\nyenyezi002\\field_05"
+    }
+  ]
+}

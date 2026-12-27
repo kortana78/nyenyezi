@@ -1,0 +1,15 @@
+{
+  "field_rank": 3,
+  "status": "ok",
+  "ra_deg": 41.652639761455,
+  "dec_deg": 3.1418108707295,
+  "dominant_subfield": "000452/c06/q4",
+  "n_exposures": 15,
+  "n_nights": 14,
+  "baseline_days": 379.9829397997819,
+  "n_sci_detections": 12279,
+  "n_diff_detections": 2524,
+  "download_errors": [],
+  "raw_dir": "data\\raw\\nyenyezi002\\field_03",
+  "proc_dir": "data\\processed\\nyenyezi002\\field_03"
+}

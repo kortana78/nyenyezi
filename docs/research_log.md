@@ -1,0 +1,182 @@
+# NYENYEZI — Research Log
+
+Lead: Isaac Kaimfa. All entries record actual actions and measured outcomes.
+
+## 2026-12-26 — Environment and archive access
+
+* Installed Python 3.11 scientific stack: NumPy, SciPy, Pandas, Astropy 8.0.3,
+  Astroquery 0.4.12, Photutils 3.0.0, SEP 1.4.1, scikit-image, scikit-learn,
+  Matplotlib, Plotly, pytest, nbformat.
+* Verified public access to Caltech/IPAC IRSA ZTF Image Backend Service:
+  `ibe/search/ztf/products/sci` (metadata) and `ibe/data/ztf/products/sci`
+  (FITS/cutouts). No credentials used; only public data.
+* Measured IRSA behaviour: full 3072×3072 quadrant ≈ 38 MB (slow, ~200 KB/s),
+  whereas server-side cutouts (`center=ra,dec&size=900arcsec&gzip=false`) are
+  0.4–3.2 MB and download in 4–12 s while retaining the original full-quadrant
+  WCS. Adopted cutouts for Colab feasibility.
+* Verified JPL Horizons and SBDB Query API access via `astroquery` and direct
+  HTTPS. Downloaded JPL SBDB osculating elements for 182,988 known asteroids
+  with H < 16 (19.6 MB JSON).
+
+## 2026-12-26 — Mathematical validation
+
+* Implemented gnomonic tangent-plane transforms, weighted linear tracklet fits,
+  Kepler equation solver, heliocentric state propagation, light-time iteration
+  and Palomar topocentric correction.
+* Validated two-body ephemeris against JPL Horizons for (1) Ceres, (2) Pallas
+  and (4) Vesta:
+  * near SBDB epoch (MJD 60999.5): 3.1–8.0 arcsec agreement;
+  * at ASTRA-001 epoch (MJD 58220.0, ~8 yr earlier): 1796–4370 arcsec
+    (0.5–1.2 deg) disagreement due to accumulated planetary perturbations.
+* **Decision:** never use present-epoch two-body elements as a tight positional
+  prefilter for historical observations. Use a 5-degree prefilter followed by
+  authoritative JPL Horizons confirmation.
+* Unit tests: 20 tests covering astrometry round-trips, linear fitting,
+  Kepler invariants, Earth distance, mask bits, provenance and metrics — all pass.
+
+## 2026-12-26 — Pilot field A (documented IRSA example position)
+
+* Configuration: `configs/astra001_pilot.yaml`, center (255.9302, 11.8654),
+  900 arcsec cutouts, MJD 58198–58249 (2018 Mar 21 – May 11).
+* Retrieved 28 good public exposures (`infobits = 0`), 56 FITS cutouts
+  (`sciimg.fits` + `mskimg.fits`), all with SHA-256 provenance.
+* Extracted 11,580 detections with SEP (≈414/exposure; median FWHM ≈3.5 pix,
+  median astrometric σ ≈0.13 arcsec).
+* Tracklet search produced 133 candidates; most with residual RMS ≈0.00 arcsec
+  and speeds 0.2–1.0 arcsec/hour. **Diagnosis:** these are chance alignments of
+  static stars, admitted by an overly permissive minimum angular speed
+  (0.001 deg/day ≈0.15 arcsec/h). Raised the physical minimum speed to
+  0.02 deg/day (≈2.9 arcsec/h) and added a brightness-independent QC review.
+* Known-object check via JPL Horizons for 60 two-body prefilter candidates:
+  **zero known objects recovered** inside the 900 arcsec cutout. The brightest
+  nearby object, (29729) 1999 BY1 (V ≈ 17.9), passed at 0.25–1.5 deg from the
+  field centre during the campaign — outside the 0.25 deg half-width cutout.
+* **Conclusion (honest null result):** field A simply had no catalogued bright
+  main-belt asteroid transiting the cutout. No result was manufactured.
+
+## 2026-12-26 — Targeted recovery field selection
+
+* Used authoritative JPL Horizons tracks of 60 known objects to score candidate
+  field centres for multiple known-object transits within a 0.5 deg cutout
+  (1800 arcsec size, 900 arcsec radius).
+* Selected center (253.834, 8.683): JPL Horizons predicts (45258) 1999 YG18
+  (V ≈ 18.97, 3 epochs), (52035) 2002 PS43 (V ≈ 19.62, 3 epochs) and
+  (285862) 2001 HM48 (V ≈ 20.05, 2 epochs) within 0.25 deg over the
+  ZTF campaign window.
+* IRSA metadata query at this position confirms ≈29 public exposures in the
+  MJD 58198–58249 window.
+* Acquisition: 29 public exposures, 58 FITS cutouts (1800 arcsec,
+  ≈495 MB), all registered with SHA-256 provenance. One interrupted download
+  (`IncompleteRead`) was resumed via the `.part` file and manifest.
+* Detection: 83,018 SEP detections; background RMS median 5.55 ADU; seeing
+  2.10–5.25 arcsec.
+* Known-object cross-match: 88 two-body prefilter candidates, all confirmed
+  with JPL Horizons (0 failures). **3 known objects recovered** —
+  (45258) 1999 YG18 (2 epochs), (52035) 2002 PS43 (3 epochs),
+  (285862) 2001 HM48 (2 epochs) — 100% of the 3 Horizons-predicted
+  in-FOV detectable objects. Mean observed-minus-Horizons residual **0.517″**
+  (95% bootstrap CI 0.296–0.766″), RMS 0.611″, max 1.045″.
+* **Astrometric floor recalibration:** with the ideal Gaussian centroid model
+  (floor 0.10″), a genuine 3-detection tracklet of (52035) was rejected by
+  reduced χ² = 10.7 because faint (SNR ≈ 10) centroid scatter is ~0.4″.
+  Raised the systematic floor to 0.35″ (consistent with ZTF SCAMP residuals
+  up to 0.7″ per ZSDS INFOBITS bit 19); reduced χ² dropped to 1.62.
+* **KD-tree index bug discovered and fixed:** consensus built the KD-tree over
+  all detections of an exposure but mapped neighbour indices onto a
+  `used`-filtered list, corrupting matches after the first accepted tracklet.
+  Fixed by indexing the original array and masking used detections with a
+  boolean array; added up to 3 candidate neighbours per exposure.
+  After the fix, (52035)'s genuine tracklet is recovered with fitted speed
+  29.73″/h vs Horizons 29.73″/h and residual RMS 0.378″.
+* **Honest performance finding:** 3,730 linear tracklets were produced,
+  only 1 matched a known object (purity 0.027%). Dense 0.5° fields produce
+  thousands of chance star collinearities; ≥4-detection requirement yields
+  42 tracklets and 0 known matches (losing the genuine 3-point arc).
+  Full details in `docs/validation_report.md`.
+
+## Decisions and failures summary
+
+| Issue | Resolution |
+| --- | --- |
+| Missing `.fits` suffix in config products caused HTTP 404 | Fixed config; added non-retry on 4xx |
+| `dict(fits.Header)` failed on multi-line ZTF HISTORY cards | Keep `fits.Header` for WCS; expose ASCII scalar keywords only |
+| SEP 1.4 API differences (`clean` not `cleaning`, `cflux` not `fluxerr`) | Compute flux error from Poisson + background RMS; fixed keyword names |
+| Naive Python O(N²) tracklet pair loop too slow | Vectorised hypothesis generation + KD-tree consensus (≈2 s for 11.6k detections) |
+| Static-star chance alignments at low speed | Minimum physical angular speed 0.02 deg/day + reduced chi² QC |
+| 2026 two-body elements inaccurate at 2018 | 5 deg prefilter + authoritative Horizons confirmation |
+| Pilot field A had no transiting known asteroid | Data-driven target field selection using Horizons + ZTF coverage |
+| Faint-source centroid error underestimated (χ² rejection) | Systematic astrometric floor 0.35″, justified by ZTF SCAMP residuals |
+| KD-tree consensus index mismatch after `used` filtering | Index original KDTree array + boolean used-mask; top-3 neighbours |
+| 1800″ cutouts ≈11 MB each (slower than estimated) | Resumable `.part` downloads + manifest caching |
+| 3-point tracklets dominated by chance star alignments | Documented 0.027% purity; motivates ≥4-point/acceleration/ML work |
+
+---
+
+## 2026-12-27 — NYENYEZI-002 Phase 1: metadata-driven field selection
+
+* Generated a 54-point ecliptic grid (lon step 20°, lat −12/0/+12°) and queried
+  real IRSA ZTF science metadata over MJD 2458200–2458800 (parallel 6 workers,
+  cached in `results/NYENYEZI-002/field_selection_grid_cache.json`).
+* Scored fields on cadence (same-subfield exposure count, nights, nights with
+  multiple exposures, baseline), image quality (seeing, INFOBITS=0 fraction,
+  airmass), depth (`maglimit`), stellar crowding (Gaia DR3 G<20 count within
+  0.25°) and independent coverage (MAST Pan-STARRS DR2 `dbo.detection` distinct
+  `imageid` count). Gaia TAP was overloaded for some queries (-1 recorded as
+  missing, never as zero); PS1 coverage succeeded for all ranked fields.
+* Selected 15 fields with ≥5° mutual separation. Top field: RA 13.713°, Dec
+  +18.895° (subfield 001598/c04/q4, 167 exposures, 93 nights, 434 d baseline,
+  seeing 1.92″, maglimit 20.68, Gaia G<20 count 525, PS1 379 images).
+* Ranked catalogue: `results/NYENYEZI-002/search_field_catalogue.json` / `.csv`.
+
+## 2026-12-27 — NYENYEZI-002 Phase 2: individual-exposure search
+
+* Added server-side ZTF difference-image cutouts
+  (`scimrefdiffimg.fits.fz`) alongside `sciimg.fits` and `mskimg.fits`.
+  Difference images are fpack-compressed (image+HDU1 WCS) and reduce source
+  counts by ~13× relative to science images (e.g. 213 vs ~2,860 detections in
+  the 900″ test cutout), suppressing static-star contamination.
+* IRSA cutout service returned HTTP 503 / connection resets when hammered with
+  3 concurrent workers. Fixed by sequential downloads (`download_workers=1`,
+  0.6 s throttle) and retry-with-backoff in `ZTFIngestor.download_product`.
+  Re-ran fields 1–5 to complete all missing files: **60 individual exposures,
+  49,513 science + 11,126 difference detections, zero download errors**.
+* Exposure selection was corrected to prefer same-night 3-exposure triplets
+  with 4–90 min gaps (necessary for genuine 3-point nightly tracklets) rather
+  than arbitrary pairs; expanded to 15 exposures/field for fields 1–10.
+
+## 2026-12-27 — NYENYEZI-002 Phase 3: association precision improvement
+
+* Implemented `astra/tracking/association_v2.py` with configurable ablation
+  switches: seed-pair motion significance gate, velocity-hypothesis
+  deduplication, time-dependent association radii (capped, with 1-day
+  propagation window), up to 3 multi-neighbour hypotheses, weighted linear and
+  acceleration-aware quadratic trajectory fits, static-motion Δχ² rejection,
+  photometric/FWHM consistency QC, global conflict resolution and tracklet
+  merging.
+* **Controlled ablation on identical ASTRA-001 data** (83,018 SEP detections,
+  29 exposures; 7 Horizons-confirmed detections / 5 same-object pairs):
+
+  | Variant | Tracklets | Known-object tracklets | Purity | Pair recall |
+  | --- | ---: | ---: | ---: | ---: |
+  | ASTRA-001 baseline | 3,730 | 1 | 0.00027 | 0.60 |
+  | V2 full | 232 | 1 | 0.00431 | 0.60 |
+  | − photometric QC | 946 | 1 | 0.00106 | 0.60 |
+  | − conflict resolution | 275 | 1 | 0.00364 | 0.60 |
+  | min_detections=4 | 0 | 0 | — | 0.00 |
+
+  Purity improved **16×** at unchanged known-object pair recall (0.60).
+  Photometric/morphological consistency contributed the largest single gain.
+  The 4-detection requirement still loses the genuine 3-point arc, confirming
+  that quality gates must be paired with difference-image detection and
+  multi-neighbour consensus rather than simply raising the detection count.
+* Key implementation bug fixed: uncapped acceleration allowance in the
+  time-dependent radius blew up for long inter-epoch gaps (0 tracklets);
+  consensus is now restricted to a 1-day propagation window with capped
+  velocity-error and curvature terms.
+* Added MPC Check Near-Duplicates (CND) client (`astra/validation/mpc_cnd.py`)
+  with exact MPC1992 obs80 column formatting validated against live MPC API.
+  Test on 7 ASTRA-001 Horizons-confirmed 2018 ZTF detections returned zero CND
+  matches (those 2018 frames are not in the published MPC observation archive),
+  so CND is a *supplementary* check, never sole evidence of novelty.
+* Downloaded JPL SBDB H≤20 asteroid elements (1,517,131 objects) for deep
+  known-object elimination beyond ASTRA-001's H<16 set.

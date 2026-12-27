@@ -1,0 +1,53 @@
+# NYENYEZI — Research Roadmap
+
+## Completed milestones (ASTRA-001 infrastructure)
+
+- [x] Public ZTF ingestion with retries, resume and SHA-256 provenance
+- [x] ZTF mask-aware preprocessing and SEP background estimation
+- [x] SEP source extraction with WCS astrometry, `MAGZP` photometry and uncertainty
+- [x] Gnomonic tangent-plane astrometry and weighted linear tracklet fitting
+- [x] Vectorised constrained-RANSAC tracklet association
+- [x] Keplerian two-body prefilter + JPL Horizons authoritative cross-matching
+- [x] 20 passing unit tests for mathematical/numerical procedures
+- [x] Google Colab notebook (no GPU)
+- [x] Reproducible YAML configurations and documented research log
+
+## Immediate next research questions (ASTRA-001 → NYENYEZI-002)
+
+1. **Recovery completeness on the targeted field.** Measure how many of the
+   Horizons-predicted known objects are recovered, their per-epoch positional
+   residuals and the false-positive tracklet rate.
+2. **Astrometric error budget.** Compare observed-minus-predicted residuals
+   against the SEP centroid model; quantify systematic floor from ZTF SCAMP
+   astrometry and filter/cadence dependence.
+3. **Tracklet association ablation.** Vary minimum speed, association radius,
+   chi-squared threshold and minimum epochs; measure precision/recall against
+   Horizons ground truth. Test whether acceleration-aware (quadratic) trajectory
+   fits reduce false links over >1-day baselines.
+4. **Cross-night linking.** Extend within-night tracklets across nights using
+   orbital-parallax-aware motion models rather than pure linear extrapolation.
+
+## Medium-term (NYENYEZI-002 / ASTRA-003)
+
+5. **Preliminary orbit determination.** Implement Gauss initial orbit
+   determination from 3+ tracklets, least-squares refinement and Monte Carlo
+   uncertainty propagation; validate against known numbered asteroids. Never
+   present preliminary solutions as definitive.
+6. **Baseline Random Forest + ablations.** Train on labelled Horizons-confirmed
+   positives and realistic negatives, with group splits by exposure/night.
+   Quantify which features (speed, residual RMS, SNR, FWHM, persistence)
+   actually contribute.
+7. **CNN cutout classifier.** Compare image-based classification against the
+   conventional baseline on identical fixed test sets; investigate faint-object
+   detection with matched filtering or difference imaging.
+8. **Multi-survey association.** Add Pan-STARRS1 / IRSA cross-survey candidate
+   linking with epoch-appropriate ephemerides and unified error budget.
+9. **Near-Earth asteroid extension.** Broaden angular-speed bounds and add
+   topocentric parallax handling for fast-moving objects.
+
+## Long-term vision
+
+An independently verifiable discovery pipeline whose candidate submissions are
+backed by complete provenance, astrometric uncertainty, orbital solutions and
+independent follow-up — with the aim of an officially designated minor planet
+discovery credited to the NYENYEZI programme.

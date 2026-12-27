@@ -1,0 +1,64 @@
+{
+  "experiment_id": "ASTRA-001",
+  "config": "configs/astra001.yaml",
+  "field_center_deg": [
+    253.834,
+    8.683
+  ],
+  "cutout_size_arcsec": 1800.0,
+  "n_sbdb_candidates": 88,
+  "n_horizons_ephemerides": 88,
+  "horizons_failures": [],
+  "metrics": {
+    "n_exposures": 29,
+    "n_detections": 83018,
+    "n_tracklets": 3730,
+    "n_known_objects_prefilter": 88,
+    "n_known_objects_in_fov": 3,
+    "n_known_objects_recovered": 3,
+    "completeness_prefilter": 0.03409090909090909,
+    "completeness_in_fov": 1.0,
+    "n_tracklets_matched_known": 1,
+    "tracklet_purity": 0.00026809651474530834,
+    "mean_astrometric_residual_arcsec": 0.5170398477929146,
+    "median_astrometric_residual_arcsec": 0.4451060483574687,
+    "rms_astrometric_residual_arcsec": 0.6107253773316326,
+    "p95_astrometric_residual_arcsec": 0.9934463409311503,
+    "residual_ci95_arcsec": [
+      0.2964883557380764,
+      0.7662884276634777
+    ]
+  },
+  "recovered_objects": [
+    {
+      "designation": "285862",
+      "n_epochs": 29,
+      "n_recovered": 2,
+      "mean_sep_arcsec": 0.3372337844965499,
+      "max_sep_arcsec": 0.4451060483574687,
+      "V_min": 19.542,
+      "V_max": 20.116,
+      "maglimit_min": 18.7558
+    },
+    {
+      "designation": "45258",
+      "n_epochs": 29,
+      "n_recovered": 2,
+      "mean_sep_arcsec": 0.651822387009264,
+      "max_sep_arcsec": 1.0448880298357306,
+      "V_min": 18.826,
+      "V_max": 19.503,
+      "maglimit_min": 18.7558
+    },
+    {
+      "designation": "52035",
+      "n_epochs": 29,
+      "n_recovered": 3,
+      "mean_sep_arcsec": 0.5470555305129247,
+      "max_sep_arcsec": 0.87341573348713,
+      "V_min": 19.448,
+      "V_max": 19.825,
+      "maglimit_min": 18.7558
+    }
+  ]
+}

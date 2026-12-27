@@ -1,0 +1,31 @@
+{
+  "experiment_id": "ASTRA-001-PILOT",
+  "config": "configs/astra001_pilot.yaml",
+  "field_center_deg": [
+    255.9302,
+    11.8654
+  ],
+  "cutout_size_arcsec": 900.0,
+  "n_sbdb_candidates": 60,
+  "n_horizons_ephemerides": 60,
+  "horizons_failures": [],
+  "metrics": {
+    "n_exposures": 28,
+    "n_detections": 11580,
+    "n_tracklets": 133,
+    "n_known_objects_in_fov": 60,
+    "n_known_objects_recovered": 0,
+    "completeness": 0.0,
+    "n_tracklets_matched_known": 0,
+    "tracklet_purity": 0.0,
+    "mean_astrometric_residual_arcsec": null,
+    "median_astrometric_residual_arcsec": null,
+    "rms_astrometric_residual_arcsec": null,
+    "p95_astrometric_residual_arcsec": null,
+    "residual_ci95_arcsec": [
+      null,
+      null
+    ]
+  },
+  "recovered_objects": []
+}

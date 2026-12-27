@@ -1,0 +1,98 @@
+# NYENYEZI-002: Active Archival Search for Previously Unreported Asteroids
+# All numerical thresholds are declared here to keep the campaign reproducible.
+
+experiment:
+  id: NYENYEZI-002
+  title: Active Archival Search for Previously Unreported Moving Solar-System Objects
+  lead: Isaac Kaimfa
+  seed: 20260411
+  baseline_experiment: ASTRA-001
+
+field_selection:
+  jd_min: 2458200.0
+  jd_max: 2458800.0
+  lon_step_deg: 20.0
+  latitudes_deg: [-12.0, 0.0, 12.0]
+  max_select: 15
+  min_separation_deg: 5.0
+  weights:
+    cadence: 0.30
+    quality: 0.25
+    depth: 0.15
+    crowding: 0.15
+    independent_survey: 0.15
+
+ingestion:
+  products: [sciimg.fits, mskimg.fits, scimrefdiffimg.fits.fz]
+  cutout_size_arcsec: 900.0
+  max_exposures_per_field: 15
+  download_workers: 1          # IRSA cutout service returns 503 under concurrency
+  min_request_interval_s: 0.6
+  max_retries: 5
+  target_per_night: 3
+  intra_night_gap_min: 4.0
+  intra_night_gap_max: 90.0
+
+preprocessing:
+  background_box_size: 64
+  background_filter_size: 4
+  edge_margin_pix: 8
+  cosmic_ray_threshold_sigma: 8.0
+  astrometric_floor_arcsec: 0.35
+
+detection:
+  sci_threshold_sigma: 2.5
+  diff_threshold_sigma: 3.0
+  min_area_sci: 2
+  min_area_diff: 3
+
+association:
+  min_detections: 3
+  min_exposures: 3
+  min_time_baseline_hours: 0.08
+  min_pair_dt_hours: 0.06
+  max_pair_dt_days: 0.35
+  min_speed_deg_per_day: 0.06
+  max_speed_deg_per_day: 1.5
+  pair_motion_sigma: 4.0
+  min_pair_motion_arcsec: 1.5
+  association_sigma: 3.0
+  max_consensus_gap_days: 1.0
+  max_association_radius_arcsec: 15.0
+  accel_allowance_deg_per_day2: 0.15
+  max_neighbours: 3
+  max_residual_rms_arcsec: 1.8
+  max_reduced_chi2: 3.0
+  min_static_delta_chi2: 25.0
+  quad_min_points: 4
+  quad_delta_chi2_min: 9.0
+
+known_object_elimination:
+  sbdb_elements: data/raw/sbdb_mba_H20.json
+  sbdb_h_max: 20
+  prefilter_radius_deg: 5.0
+  horizons_observatory: "675"
+  horizons_match_radius_arcsec: 5.0
+  horizons_ephemeris_floor_arcsec: 0.5
+  mpc_cnd_time_separation_s: 60.0
+  mpc_cnd_angle_separation_arcsec: 10.0
+
+ranking:
+  min_nights: 2
+  require_diff_detections: 2
+  min_snr: 5.0
+  max_astrometric_sigma_arcsec: 0.9
+  weights:
+    nights: 0.22
+    detections: 0.16
+    astrometry: 0.14
+    trajectory: 0.16
+    snr: 0.10
+    motion: 0.06
+    morphology: 0.06
+    known_elimination: 0.06
+    orbit: 0.04
+
+reporting:
+  output_dir: results/NYENYEZI-002
+  ades_submission: disabled   # MPC archival verification required
