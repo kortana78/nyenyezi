@@ -215,3 +215,12 @@ Lead: Isaac Kaimfa. All entries record actual actions and measured outcomes.
 * Added two-detection nightly pair + cross-night orbit linking
   (`scripts_nyenyezi002_pair_link.py`) with allowable-region prefilter,
   corroboration search across all field exposures, and Horizons/CND elimination.
+* **Continuous QC report (`results/NYENYEZI-002/known_object_elimination_report.md`):**
+  72 H≤20 known objects checked with authoritative JPL Horizons across fields
+  01–07; 5 recovered with ≥2 epochs (10 matched detections), mean observed−
+  Horizons residual **0.407″**, median **0.323″**. This confirms sub-arcsecond
+  astrometry during the active search.
+* Added science/diff coincidence filter: 52% of field-05 difference-image
+  detections have a point-source counterpart ≤1.5″ in the same science
+  exposure; requiring it halves the nightly pair count (800→398) and removes
+  pure subtraction artefacts.

@@ -1,0 +1,937 @@
+{
+  "n_fields": 7,
+  "n_objects_checked": 72,
+  "n_objects_recovered": 5,
+  "n_detections_recovered": 10,
+  "mean_sep_arcsec": 0.4065127942717181,
+  "median_sep_arcsec": 0.32306484512773304,
+  "fields": [
+    {
+      "field_rank": 1,
+      "n_checked": 7,
+      "n_recovered": 2,
+      "n_detections_recovered": 4,
+      "objects": [
+        {
+          "field_rank": 1,
+          "designation": "2025 FT20",
+          "n_epochs_in_cutout": 3,
+          "V_min": 22.757,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 1,
+          "designation": "2019 SX92",
+          "n_epochs_in_cutout": 3,
+          "V_min": 21.429,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 1,
+          "designation": "2026 EB81",
+          "n_epochs_in_cutout": 2,
+          "V_min": 23.322,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 1,
+          "designation": "2019 TC37",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.1,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 1,
+          "designation": "2017 DP111",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.126,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 1,
+          "designation": "460667",
+          "n_epochs_in_cutout": 2,
+          "V_min": 20.54,
+          "n_recovered": 2,
+          "hits": [
+            {
+              "obsid": "ztf_20191003309132_001598_zr_c04_o_q4",
+              "mid_exposure_mjd": 58759.30930551096,
+              "sep_arcsec": 0.677094827799554,
+              "origin": "diff",
+              "snr": 7.884891536572994,
+              "mag": 20.790295333346467,
+              "V_horizons": 20.54,
+              "det_idx": 871
+            },
+            {
+              "obsid": "ztf_20191003308669_001598_zr_c04_o_q4",
+              "mid_exposure_mjd": 58759.30885421113,
+              "sep_arcsec": 0.45842728635836477,
+              "origin": "diff",
+              "snr": 6.572496134975294,
+              "mag": 21.085582115956555,
+              "V_horizons": 20.54,
+              "det_idx": 10849
+            }
+          ]
+        },
+        {
+          "field_rank": 1,
+          "designation": "303008",
+          "n_epochs_in_cutout": 2,
+          "V_min": 18.975,
+          "n_recovered": 2,
+          "hits": [
+            {
+              "obsid": "ztf_20191003309132_001598_zr_c04_o_q4",
+              "mid_exposure_mjd": 58759.30930551096,
+              "sep_arcsec": 0.03045556540731171,
+              "origin": "diff",
+              "snr": 30.089511951166767,
+              "mag": 18.780714847476112,
+              "V_horizons": 18.975,
+              "det_idx": 1031
+            },
+            {
+              "obsid": "ztf_20191003308669_001598_zr_c04_o_q4",
+              "mid_exposure_mjd": 58759.30885421113,
+              "sep_arcsec": 0.1488943762025571,
+              "origin": "diff",
+              "snr": 27.887388380152117,
+              "mag": 18.800611048519766,
+              "V_horizons": 18.975,
+              "det_idx": 11014
+            }
+          ]
+        }
+      ],
+      "recovered": [
+        {
+          "field_rank": 1,
+          "designation": "460667",
+          "n_epochs_in_cutout": 2,
+          "V_min": 20.54,
+          "n_recovered": 2,
+          "hits": [
+            {
+              "obsid": "ztf_20191003309132_001598_zr_c04_o_q4",
+              "mid_exposure_mjd": 58759.30930551096,
+              "sep_arcsec": 0.677094827799554,
+              "origin": "diff",
+              "snr": 7.884891536572994,
+              "mag": 20.790295333346467,
+              "V_horizons": 20.54,
+              "det_idx": 871
+            },
+            {
+              "obsid": "ztf_20191003308669_001598_zr_c04_o_q4",
+              "mid_exposure_mjd": 58759.30885421113,
+              "sep_arcsec": 0.45842728635836477,
+              "origin": "diff",
+              "snr": 6.572496134975294,
+              "mag": 21.085582115956555,
+              "V_horizons": 20.54,
+              "det_idx": 10849
+            }
+          ]
+        },
+        {
+          "field_rank": 1,
+          "designation": "303008",
+          "n_epochs_in_cutout": 2,
+          "V_min": 18.975,
+          "n_recovered": 2,
+          "hits": [
+            {
+              "obsid": "ztf_20191003309132_001598_zr_c04_o_q4",
+              "mid_exposure_mjd": 58759.30930551096,
+              "sep_arcsec": 0.03045556540731171,
+              "origin": "diff",
+              "snr": 30.089511951166767,
+              "mag": 18.780714847476112,
+              "V_horizons": 18.975,
+              "det_idx": 1031
+            },
+            {
+              "obsid": "ztf_20191003308669_001598_zr_c04_o_q4",
+              "mid_exposure_mjd": 58759.30885421113,
+              "sep_arcsec": 0.1488943762025571,
+              "origin": "diff",
+              "snr": 27.887388380152117,
+              "mag": 18.800611048519766,
+              "V_horizons": 18.975,
+              "det_idx": 11014
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_rank": 2,
+      "n_checked": 12,
+      "n_recovered": 0,
+      "n_detections_recovered": 0,
+      "objects": [
+        {
+          "field_rank": 2,
+          "designation": "2022 UD146",
+          "n_epochs_in_cutout": 5,
+          "V_min": 24.8,
+          "n_recovered": 1,
+          "hits": [
+            {
+              "obsid": "ztf_20180918393403_000449_zr_c15_o_q1",
+              "mid_exposure_mjd": 58379.39357641107,
+              "sep_arcsec": 3.3088804358878434,
+              "origin": "sci",
+              "snr": 6.528668518389355,
+              "mag": 20.895690793530285,
+              "V_horizons": 24.857,
+              "det_idx": 2045
+            }
+          ]
+        },
+        {
+          "field_rank": 2,
+          "designation": "731845",
+          "n_epochs_in_cutout": 4,
+          "V_min": 21.264,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 2,
+          "designation": "102412",
+          "n_epochs_in_cutout": 4,
+          "V_min": 18.724,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 2,
+          "designation": "2014 QE583",
+          "n_epochs_in_cutout": 3,
+          "V_min": 21.681,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 2,
+          "designation": "373178",
+          "n_epochs_in_cutout": 3,
+          "V_min": 22.246,
+          "n_recovered": 1,
+          "hits": [
+            {
+              "obsid": "ztf_20180821453576_000449_zg_c15_o_q1",
+              "mid_exposure_mjd": 58351.45376161114,
+              "sep_arcsec": 1.8328769078747043,
+              "origin": "sci",
+              "snr": 8.670203695870041,
+              "mag": 20.914380293982845,
+              "V_horizons": 22.81,
+              "det_idx": 5061
+            }
+          ]
+        },
+        {
+          "field_rank": 2,
+          "designation": "687151",
+          "n_epochs_in_cutout": 2,
+          "V_min": 20.219,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 2,
+          "designation": "2018 TR66",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.284,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 2,
+          "designation": "2025 OF53",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.299,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 2,
+          "designation": "2016 GR145",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.1,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 2,
+          "designation": "473923",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.87,
+          "n_recovered": 1,
+          "hits": [
+            {
+              "obsid": "ztf_20180823478785_000449_zr_c15_o_q1",
+              "mid_exposure_mjd": 58353.47900461127,
+              "sep_arcsec": 0.42419296010016166,
+              "origin": "sci",
+              "snr": 3.737011621609025,
+              "mag": 22.640075933780068,
+              "V_horizons": 22.367,
+              "det_idx": 8764
+            }
+          ]
+        },
+        {
+          "field_rank": 2,
+          "designation": "2023 QE137",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.29,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 2,
+          "designation": "2025 NU386",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.284,
+          "n_recovered": 0,
+          "hits": []
+        }
+      ],
+      "recovered": []
+    },
+    {
+      "field_rank": 3,
+      "n_checked": 6,
+      "n_recovered": 0,
+      "n_detections_recovered": 0,
+      "objects": [
+        {
+          "field_rank": 3,
+          "designation": "2013 RO157",
+          "n_epochs_in_cutout": 6,
+          "V_min": 23.608,
+          "n_recovered": 1,
+          "hits": [
+            {
+              "obsid": "ztf_20180906483623_000452_zr_c06_o_q4",
+              "mid_exposure_mjd": 58367.48380791117,
+              "sep_arcsec": 4.579720219244087,
+              "origin": "sci",
+              "snr": 209.87806470142152,
+              "mag": 15.827908664017055,
+              "V_horizons": 23.747,
+              "det_idx": 10668
+            }
+          ]
+        },
+        {
+          "field_rank": 3,
+          "designation": "379793",
+          "n_epochs_in_cutout": 5,
+          "V_min": 20.306,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 3,
+          "designation": "529421",
+          "n_epochs_in_cutout": 4,
+          "V_min": 20.142,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 3,
+          "designation": "768491",
+          "n_epochs_in_cutout": 3,
+          "V_min": 21.862,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 3,
+          "designation": "259173",
+          "n_epochs_in_cutout": 2,
+          "V_min": 19.177,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 3,
+          "designation": "258389",
+          "n_epochs_in_cutout": 2,
+          "V_min": 19.193,
+          "n_recovered": 0,
+          "hits": []
+        }
+      ],
+      "recovered": []
+    },
+    {
+      "field_rank": 4,
+      "n_checked": 4,
+      "n_recovered": 0,
+      "n_detections_recovered": 0,
+      "objects": [
+        {
+          "field_rank": 4,
+          "designation": "2024 YF35",
+          "n_epochs_in_cutout": 3,
+          "V_min": 21.326,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 4,
+          "designation": "889581",
+          "n_epochs_in_cutout": 3,
+          "V_min": 21.833,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 4,
+          "designation": "363876",
+          "n_epochs_in_cutout": 3,
+          "V_min": 20.755,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 4,
+          "designation": "2019 RD32",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.321,
+          "n_recovered": 0,
+          "hits": []
+        }
+      ],
+      "recovered": []
+    },
+    {
+      "field_rank": 5,
+      "n_checked": 30,
+      "n_recovered": 2,
+      "n_detections_recovered": 4,
+      "objects": [
+        {
+          "field_rank": 5,
+          "designation": "487340",
+          "n_epochs_in_cutout": 3,
+          "V_min": 21.331,
+          "n_recovered": 2,
+          "hits": [
+            {
+              "obsid": "ztf_20191029276898_000504_zr_c14_o_q2",
+              "mid_exposure_mjd": 58785.27707171115,
+              "sep_arcsec": 0.2718635631908986,
+              "origin": "diff",
+              "snr": 3.359371270149428,
+              "mag": 22.0810481861023,
+              "V_horizons": 21.774,
+              "det_idx": 9420
+            },
+            {
+              "obsid": "ztf_20191029284942_000504_zr_c14_o_q2",
+              "mid_exposure_mjd": 58785.28511571093,
+              "sep_arcsec": 0.3742661270645675,
+              "origin": "diff",
+              "snr": 4.383913135861585,
+              "mag": 21.54315895014569,
+              "V_horizons": 21.774,
+              "det_idx": 10817
+            }
+          ]
+        },
+        {
+          "field_rank": 5,
+          "designation": "2026 EE90",
+          "n_epochs_in_cutout": 2,
+          "V_min": 23.316,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2024 SS13",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.595,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2025 OT311",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.559,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2024 AJ19",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.198,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2021 GD103",
+          "n_epochs_in_cutout": 2,
+          "V_min": 24.07,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2021 GS79",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.817,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2024 PD15",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.738,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2019 UK119",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.842,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2019 UJ120",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.334,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2019 SM138",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.09,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2017 FF187",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.616,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2016 FG72",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.825,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2016 EX354",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.644,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2015 OV29",
+          "n_epochs_in_cutout": 2,
+          "V_min": 20.539,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2021 GF22",
+          "n_epochs_in_cutout": 2,
+          "V_min": 23.123,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "2013 SM119",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.393,
+          "n_recovered": 2,
+          "hits": [
+            {
+              "obsid": "ztf_20191026334201_000504_zr_c14_o_q2",
+              "mid_exposure_mjd": 58782.3343866109,
+              "sep_arcsec": 0.4236419265477386,
+              "origin": "sci",
+              "snr": 3.2105478648086585,
+              "mag": 22.194588760204233,
+              "V_horizons": 21.485,
+              "det_idx": 4025
+            },
+            {
+              "obsid": "ztf_20191026342662_000504_zr_c14_o_q2",
+              "mid_exposure_mjd": 58782.342835611205,
+              "sep_arcsec": 1.5313203154380017,
+              "origin": "diff",
+              "snr": 6.635292075937,
+              "mag": 20.710520950737457,
+              "V_horizons": 21.485,
+              "det_idx": 5155
+            }
+          ]
+        },
+        {
+          "field_rank": 5,
+          "designation": "2013 QA94",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.677,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "777710",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.009,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "873856",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.216,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "648280",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.077,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "760548",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.102,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "619105",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.819,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "765627",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.416,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "459288",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.044,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "535122",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.524,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "493374",
+          "n_epochs_in_cutout": 2,
+          "V_min": 20.766,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "492926",
+          "n_epochs_in_cutout": 2,
+          "V_min": 20.889,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "421624",
+          "n_epochs_in_cutout": 2,
+          "V_min": 20.123,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 5,
+          "designation": "423327",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.494,
+          "n_recovered": 0,
+          "hits": []
+        }
+      ],
+      "recovered": [
+        {
+          "field_rank": 5,
+          "designation": "487340",
+          "n_epochs_in_cutout": 3,
+          "V_min": 21.331,
+          "n_recovered": 2,
+          "hits": [
+            {
+              "obsid": "ztf_20191029276898_000504_zr_c14_o_q2",
+              "mid_exposure_mjd": 58785.27707171115,
+              "sep_arcsec": 0.2718635631908986,
+              "origin": "diff",
+              "snr": 3.359371270149428,
+              "mag": 22.0810481861023,
+              "V_horizons": 21.774,
+              "det_idx": 9420
+            },
+            {
+              "obsid": "ztf_20191029284942_000504_zr_c14_o_q2",
+              "mid_exposure_mjd": 58785.28511571093,
+              "sep_arcsec": 0.3742661270645675,
+              "origin": "diff",
+              "snr": 4.383913135861585,
+              "mag": 21.54315895014569,
+              "V_horizons": 21.774,
+              "det_idx": 10817
+            }
+          ]
+        },
+        {
+          "field_rank": 5,
+          "designation": "2013 SM119",
+          "n_epochs_in_cutout": 2,
+          "V_min": 21.393,
+          "n_recovered": 2,
+          "hits": [
+            {
+              "obsid": "ztf_20191026334201_000504_zr_c14_o_q2",
+              "mid_exposure_mjd": 58782.3343866109,
+              "sep_arcsec": 0.4236419265477386,
+              "origin": "sci",
+              "snr": 3.2105478648086585,
+              "mag": 22.194588760204233,
+              "V_horizons": 21.485,
+              "det_idx": 4025
+            },
+            {
+              "obsid": "ztf_20191026342662_000504_zr_c14_o_q2",
+              "mid_exposure_mjd": 58782.342835611205,
+              "sep_arcsec": 1.5313203154380017,
+              "origin": "diff",
+              "snr": 6.635292075937,
+              "mag": 20.710520950737457,
+              "V_horizons": 21.485,
+              "det_idx": 5155
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_rank": 6,
+      "n_checked": 6,
+      "n_recovered": 0,
+      "n_detections_recovered": 0,
+      "objects": [
+        {
+          "field_rank": 6,
+          "designation": "2018 TE80",
+          "n_epochs_in_cutout": 6,
+          "V_min": 21.272,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 6,
+          "designation": "634802",
+          "n_epochs_in_cutout": 6,
+          "V_min": 20.615,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 6,
+          "designation": "2014 TZ125",
+          "n_epochs_in_cutout": 3,
+          "V_min": 22.89,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 6,
+          "designation": "2025 MN436",
+          "n_epochs_in_cutout": 2,
+          "V_min": 23.131,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 6,
+          "designation": "533911",
+          "error": "Horizons query failed for 533911: HTTPSConnectionPool(host='ssd.jpl.nasa.gov', port=443): Read timed out. (read timeout=30)"
+        },
+        {
+          "field_rank": 6,
+          "designation": "283908",
+          "n_epochs_in_cutout": 2,
+          "V_min": 20.582,
+          "n_recovered": 0,
+          "hits": []
+        }
+      ],
+      "recovered": []
+    },
+    {
+      "field_rank": 7,
+      "n_checked": 7,
+      "n_recovered": 1,
+      "n_detections_recovered": 2,
+      "objects": [
+        {
+          "field_rank": 7,
+          "designation": "2019 SP231",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.041,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 7,
+          "designation": "2018 LS53",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.157,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 7,
+          "designation": "2016 CE329",
+          "n_epochs_in_cutout": 2,
+          "V_min": 22.691,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 7,
+          "designation": "791282",
+          "error": "Horizons query failed for 791282: HTTPSConnectionPool(host='ssd.jpl.nasa.gov', port=443): Read timed out. (read timeout=30)"
+        },
+        {
+          "field_rank": 7,
+          "designation": "541649",
+          "error": "Horizons query failed for 541649: HTTPSConnectionPool(host='ssd.jpl.nasa.gov', port=443): Read timed out. (read timeout=30)"
+        },
+        {
+          "field_rank": 7,
+          "designation": "689884",
+          "n_epochs_in_cutout": 2,
+          "V_min": 20.855,
+          "n_recovered": 0,
+          "hits": []
+        },
+        {
+          "field_rank": 7,
+          "designation": "83016",
+          "n_epochs_in_cutout": 2,
+          "V_min": 19.187,
+          "n_recovered": 2,
+          "hits": [
+            {
+              "obsid": "ztf_20191009339850_001600_zi_c13_o_q2",
+              "mid_exposure_mjd": 58765.34003471118,
+              "sep_arcsec": 0.05763825784216479,
+              "origin": "sci",
+              "snr": 8.837410711683082,
+              "mag": 19.543928478986818,
+              "V_horizons": 19.879,
+              "det_idx": 7331
+            },
+            {
+              "obsid": "ztf_20191009357743_001600_zr_c13_o_q2",
+              "mid_exposure_mjd": 58765.357916710906,
+              "sep_arcsec": 0.09152569686602237,
+              "origin": "diff",
+              "snr": 12.144789511189911,
+              "mag": 19.854618738049567,
+              "V_horizons": 19.879,
+              "det_idx": 8462
+            }
+          ]
+        }
+      ],
+      "recovered": [
+        {
+          "field_rank": 7,
+          "designation": "83016",
+          "n_epochs_in_cutout": 2,
+          "V_min": 19.187,
+          "n_recovered": 2,
+          "hits": [
+            {
+              "obsid": "ztf_20191009339850_001600_zi_c13_o_q2",
+              "mid_exposure_mjd": 58765.34003471118,
+              "sep_arcsec": 0.05763825784216479,
+              "origin": "sci",
+              "snr": 8.837410711683082,
+              "mag": 19.543928478986818,
+              "V_horizons": 19.879,
+              "det_idx": 7331
+            },
+            {
+              "obsid": "ztf_20191009357743_001600_zr_c13_o_q2",
+              "mid_exposure_mjd": 58765.357916710906,
+              "sep_arcsec": 0.09152569686602237,
+              "origin": "diff",
+              "snr": 12.144789511189911,
+              "mag": 19.854618738049567,
+              "V_horizons": 19.879,
+              "det_idx": 8462
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

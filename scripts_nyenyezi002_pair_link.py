@@ -56,11 +56,30 @@ def parse_range(spec: str) -> set[int]:
 
 
 def load_detections(proc: Path):
+    from scipy.spatial import cKDTree
     det = pd.read_csv(proc / "detections.csv", keep_default_na=False)
     for c in ("mid_exposure_mjd", "ra", "dec", "snr", "fwhm_pix", "astrometric_sigma_arcsec", "mag"):
         det[c] = pd.to_numeric(det[c], errors="coerce")
     det["astrometric_sigma_arcsec"] = det["astrometric_sigma_arcsec"].fillna(0.35)
     det["qc_flags"] = det["qc_flags"].apply(lambda x: tuple(str(x).strip("[]()'\" ").split(",")) if x else ())
+    # Science-image coincidence filter: genuine moving objects appear in both
+    # the science and reference-subtracted image; pure subtraction residuals
+    # frequently have no point-source counterpart in the science exposure.
+    det["has_sci_counterpart"] = False
+    det["sci_sep_arcsec"] = np.nan
+    cosd = np.cos(np.radians(float(det["dec"].median())))
+    for oid, g in det.groupby("obsid"):
+        s = g[g["origin"] == "sci"]
+        d = g[g["origin"] == "diff"]
+        if not len(s) or not len(d):
+            continue
+        tree = cKDTree(np.column_stack([s["ra"].to_numpy(dtype=float) * cosd * 3600.0,
+                                        s["dec"].to_numpy(dtype=float) * 3600.0]))
+        q = np.column_stack([d["ra"].to_numpy(dtype=float) * cosd * 3600.0,
+                             d["dec"].to_numpy(dtype=float) * 3600.0])
+        dist, _ = tree.query(q, k=1)
+        det.loc[d.index, "sci_sep_arcsec"] = dist
+        det.loc[d.index, "has_sci_counterpart"] = dist <= 1.5
     return det.to_dict("records"), det
 
 
@@ -71,11 +90,14 @@ def make_nightly_pairs(
     min_motion_sigma: float = 3.5,
     min_speed_deg_day: float = 0.05,
     max_speed_deg_day: float = 2.0,
+    require_sci_counterpart: bool = True,
 ) -> list[dict]:
     """Physically constrained 2-detection pairs within a single observing night."""
     good = []
     for k, d in enumerate(dets):
         if d.get("origin") != "diff":
+            continue
+        if require_sci_counterpart and not bool(d.get("has_sci_counterpart", False)):
             continue
         if any(tok in (d.get("qc_flags") or ()) for tok in BAD_QC):
             continue

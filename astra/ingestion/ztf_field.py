@@ -129,10 +129,30 @@ def ingest_and_extract_field(
             except Exception as exc:
                 LOGGER.warning("Difference preprocessing failed for %s: %s", obsid, exc)
 
+        # Science-image coincidence flag for difference-image detections.
+        from scipy.spatial import cKDTree
+        cosd = float(np.cos(np.radians(np.median([d.dec for d in sci_dets])))) if sci_dets else 1.0
+        sci_tree = cKDTree(np.column_stack([
+            np.array([d.ra * cosd * 3600.0 for d in sci_dets]),
+            np.array([d.dec * 3600.0 for d in sci_dets]),
+        ])) if len(sci_dets) >= 4 else None
+        diff_counterparts: dict[int, tuple[bool, float]] = {}
+        if sci_tree is not None:
+            q = np.column_stack([
+                np.array([d.ra * cosd * 3600.0 for d in diff_dets]),
+                np.array([d.dec * 3600.0 for d in diff_dets]),
+            ])
+            dists, _ = sci_tree.query(q, k=1)
+            diff_counterparts = {j: (float(dists[j]) <= 1.5, float(dists[j])) for j in range(len(diff_dets))}
+
         for origin, dets in (("sci", sci_dets), ("diff", diff_dets)):
-            for d in dets:
+            for j, d in enumerate(dets):
                 row = d.to_dict()
                 row["origin"] = origin
+                if origin == "diff":
+                    has_cp, sep_cp = diff_counterparts.get(j, (False, np.nan))
+                    row["has_sci_counterpart"] = has_cp
+                    row["sci_sep_arcsec"] = sep_cp
                 row["field_rank"] = fid
                 row["field"] = rec.field
                 row["ccdid"] = rec.ccdid
