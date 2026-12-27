@@ -200,3 +200,18 @@ Lead: Isaac Kaimfa. All entries record actual actions and measured outcomes.
 * Field 01 first-pass analysis: 48 V2 tracklets, 0 Horizons/CND known-object
   matches, 0 gate-passing candidates (all single-night arcs; cross-night
   linking required for discovery-grade multi-night candidates).
+* **Continuous known-object recovery QC (field 05):** among 42 H≤20 SBDB
+  objects predicted inside the 900″ cutout at ≥2 epochs, two real faint known
+  asteroids were recovered from individual exposures:
+  (487340) at 0.27″ and 0.37″ (diff-image SNR 3.4, 4.4; V≈21.8) and
+  (2013 SM119) at 0.42″ and 1.53″ (SNR 3.2, 6.6; V≈21.5). This confirms
+  sub-arcsecond astrometry at V≈21–22 and shows that genuine faint main-belt
+  objects have marginal single-exposure SNR; consequently nightly pair/orbit
+  linking (not higher single-exposure S/N cuts) is required.
+* Added high-cadence night selection (`select_high_cadence_exposures`) that
+  clusters 2–3 well-spaced same-filter exposures within 4–7 nights rather than
+  spreading 15 exposures uniformly over 12+ nights; fields 05, 09, 13 have the
+  richest cadence (6 nights with 3-exposure triplets each).
+* Added two-detection nightly pair + cross-night orbit linking
+  (`scripts_nyenyezi002_pair_link.py`) with allowable-region prefilter,
+  corroboration search across all field exposures, and Horizons/CND elimination.

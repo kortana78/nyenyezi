@@ -1,0 +1,3483 @@
+{
+  "field_rank": 6,
+  "ra_deg": 23.2826775979,
+  "dec_deg": -3.186815918533,
+  "n_exposures": 15,
+  "n_detections": 14936,
+  "n_diff_detections": 2588,
+  "n_tracklets_diff_only": 1,
+  "n_tracklets_all": 13,
+  "n_unique_tracklets": 14,
+  "n_sbdb_field_tracks": 12483,
+  "n_unique_horizons_designations_queried": 53,
+  "timing_s": {
+    "assoc_diff": 0.1,
+    "assoc_all": 2.0,
+    "sbdb": 84.2
+  },
+  "config_assoc": {
+    "min_detections": 3,
+    "min_exposures": 3,
+    "min_nights_for_cross_night": 2,
+    "min_time_baseline_hours": 0.08,
+    "max_pair_dt_days": 0.35,
+    "min_pair_dt_hours": 0.06,
+    "min_speed_deg_per_day": 0.06,
+    "max_speed_deg_per_day": 1.5,
+    "pair_motion_sigma": 4.0,
+    "min_pair_motion_arcsec": 1.5,
+    "association_sigma": 3.0,
+    "accel_allowance_deg_per_day2": 0.15,
+    "max_consensus_gap_days": 1.0,
+    "max_association_radius_arcsec": 15.0,
+    "max_neighbours": 3,
+    "max_combinations": 8,
+    "vel_bin_arcsec_per_day": 60.0,
+    "max_seeds_per_vel_bin": 3,
+    "max_promising": 4000,
+    "max_residual_rms_arcsec": 1.8,
+    "max_reduced_chi2": 3.0,
+    "max_point_residual_sigma": 4.0,
+    "min_static_delta_chi2": 25.0,
+    "quad_min_points": 4,
+    "quad_min_baseline_days": 0.03,
+    "quad_delta_chi2_min": 9.0,
+    "accel_max_deg_per_day2": 2.0,
+    "max_mag_scatter": 0.6,
+    "fwhm_consistency_sigma": 4.0,
+    "reject_bad_qc": true,
+    "enable_conflict_resolution": true,
+    "enable_merging": true,
+    "enable_cross_night": true,
+    "enable_pair_motion_gate": true,
+    "enable_time_dependent_radius": true,
+    "enable_quadratic": true,
+    "enable_photometric_qc": true,
+    "enable_multi_neighbour": true
+  },
+  "config_rank": {
+    "min_detections": 3,
+    "min_exposures": 3,
+    "min_nights": 2,
+    "max_reduced_chi2": 3.0,
+    "max_residual_rms_arcsec": 1.8,
+    "min_static_delta_chi2": 25.0,
+    "min_snr": 5.0,
+    "max_astrometric_sigma_arcsec": 0.9,
+    "min_speed_deg_per_day": 0.06,
+    "max_speed_deg_per_day": 1.5,
+    "max_accel_deg_per_day2": 2.0,
+    "require_diff_detections": 2,
+    "require_clean_cnd": true,
+    "require_clean_horizons": true,
+    "w_nights": 0.22,
+    "w_detections": 0.16,
+    "w_astrometry": 0.14,
+    "w_trajectory": 0.16,
+    "w_snr": 0.1,
+    "w_motion": 0.06,
+    "w_morphology": 0.06,
+    "w_known_elimination": 0.06,
+    "w_orbit": 0.04
+  },
+  "tracklets": [
+    {
+      "tracklet_id": "TRK2-0001",
+      "detection_indices": [
+        3294,
+        4183,
+        5538
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.20829962756288,
+        23.20802492051997,
+        23.20822080382394
+      ],
+      "dec_deg": [
+        -3.2186902601638017,
+        -3.216269115555682,
+        -3.209054365988518
+      ],
+      "sigma_arcsec": [
+        0.4086287913015651,
+        0.3703327627542288,
+        0.3520070014518214
+      ],
+      "mags": [
+        20.61117166331388,
+        20.0681360719291,
+        19.708461895500008
+      ],
+      "snrs": [
+        5.368065551409607,
+        8.095882430216912,
+        22.837941891546976
+      ],
+      "n_nights": 1,
+      "score": 44.62105023929814,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              5045.715114130388,
+              5036.820481016875,
+              5007.507628349328
+            ],
+            "mean_sep_arcsec": 5030.014407832197,
+            "max_sep_arcsec": 5045.715114130388,
+            "chi2": 0.0027257827379374975,
+            "reduced_chi2": 0.0006814456844843744,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 4738.741197621414
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": -251.78597991638523,
+        "eta0_arcsec": -75.13265903003933,
+        "dxi_dt_arcsec_per_day": 1.005067585478634,
+        "deta_dt_arcsec_per_day": 456.3218410931784,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.4179469253488198,
+        "chi2": 3.5298946972886025,
+        "dof": 2,
+        "reduced_chi2": 1.7649473486443013,
+        "static_chi2": 4742.271092318703,
+        "delta_chi2_static": 4738.741197621414,
+        "speed_arcsec_per_hour": 19.013456164297576,
+        "position_angle_deg": 0.12619610210916452,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.4236050005998007,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0001",
+      "detection_indices": [
+        348,
+        431,
+        518
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.22708074133418,
+        23.226455168014617,
+        23.224754263522964
+      ],
+      "dec_deg": [
+        -3.2944306218431465,
+        -3.2952644409482508,
+        -3.2983195656123607
+      ],
+      "sigma_arcsec": [
+        0.3628240622554823,
+        0.3654837442754532,
+        0.3588029751754659
+      ],
+      "mags": [
+        20.29347173296152,
+        20.728485149321543,
+        20.494195970170782
+      ],
+      "snrs": [
+        8.332491425510751,
+        6.816032143588672,
+        11.250387849539456
+      ],
+      "n_nights": 1,
+      "score": 41.94852468433642,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              5190.073698558444,
+              5190.187691769481,
+              5191.405987560412
+            ],
+            "mean_sep_arcsec": 5190.555792629446,
+            "max_sep_arcsec": 5191.405987560412,
+            "chi2": 0.0029025171467524195,
+            "reduced_chi2": 0.0007256292866881049,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 1123.385208303134
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.28160972155736,
+        "tangent_dec_deg": -3.192724930654893,
+        "xi0_arcsec": -199.51592945434018,
+        "eta0_arcsec": -371.8157975688767,
+        "dxi_dt_arcsec_per_day": -109.39709417683032,
+        "deta_dt_arcsec_per_day": -186.29582601780638,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.23525845673685677,
+        "chi2": 1.2509310249830212,
+        "dof": 2,
+        "reduced_chi2": 0.6254655124915106,
+        "static_chi2": 1124.636139328117,
+        "delta_chi2_static": 1123.385208303134,
+        "speed_arcsec_per_hour": 9.00172234734745,
+        "position_angle_deg": 210.42241295545165,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.8801287011678217,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0002",
+      "detection_indices": [
+        356,
+        1320,
+        2260
+      ],
+      "obsids": [
+        "ztf_20180823386100_000399_zr_c06_o_q2",
+        "ztf_20180823438866_000399_zr_c06_o_q2",
+        "ztf_20180823481157_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58353.38627311122,
+        58353.439108811326,
+        58353.48133101129
+      ],
+      "ra_deg": [
+        23.21373316162446,
+        23.217796596613628,
+        23.22119676845496
+      ],
+      "dec_deg": [
+        -3.169631624860758,
+        -3.194459145260503,
+        -3.214132272814408
+      ],
+      "sigma_arcsec": [
+        0.3839859635351721,
+        0.3720770741629318,
+        0.3653350877355388
+      ],
+      "mags": [
+        21.086989142867925,
+        20.832592837304773,
+        20.01992828249677
+      ],
+      "snrs": [
+        4.942779287582765,
+        6.678612773644261,
+        11.899132376475483
+      ],
+      "n_nights": 1,
+      "score": 40.77810857817046,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              5078.736995364573,
+              5119.732607594447,
+              5152.411692495532
+            ],
+            "mean_sep_arcsec": 5116.960431818184,
+            "max_sep_arcsec": 5152.411692495532,
+            "chi2": 0.0028557035949564563,
+            "reduced_chi2": 0.0007139258987391141,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 94058.2393876391
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58353.43557097794,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": -218.00278947984563,
+        "eta0_arcsec": 3.8162687601543666,
+        "dxi_dt_arcsec_per_day": 282.18675028527656,
+        "deta_dt_arcsec_per_day": -1685.444056423823,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.2131028216097715,
+        "chi2": 0.9821536406807909,
+        "dof": 2,
+        "reduced_chi2": 0.49107682034039546,
+        "static_chi2": 94059.22154127978,
+        "delta_chi2_static": 94058.2393876391,
+        "speed_arcsec_per_hour": 71.20431075739506,
+        "position_angle_deg": 170.49536570564024,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.8070368858716518,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0003",
+      "detection_indices": [
+        126,
+        1184,
+        2173
+      ],
+      "obsids": [
+        "ztf_20180823386100_000399_zr_c06_o_q2",
+        "ztf_20180823438866_000399_zr_c06_o_q2",
+        "ztf_20180823481157_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58353.38627311122,
+        58353.439108811326,
+        58353.48133101129
+      ],
+      "ra_deg": [
+        23.32401539400869,
+        23.33621130732335,
+        23.34605154744981
+      ],
+      "dec_deg": [
+        -3.0973922432631302,
+        -3.147638217607938,
+        -3.187683558232871
+      ],
+      "sigma_arcsec": [
+        0.366737531170841,
+        0.3630822769325517,
+        0.3664152175431458
+      ],
+      "mags": [
+        21.679499289325427,
+        20.88186662272613,
+        20.397578298119228
+      ],
+      "snrs": [
+        4.330489456671801,
+        7.589940527242363,
+        10.111329746565964
+      ],
+      "n_nights": 1,
+      "score": 40.61118099389696,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4610.862146802758,
+              4696.6758207644225,
+              4768.553707248486
+            ],
+            "mean_sep_arcsec": 4692.030558271888,
+            "max_sep_arcsec": 4768.553707248486,
+            "chi2": 0.0024014542726982077,
+            "reduced_chi2": 0.0006003635681745519,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 418234.51340996096
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58353.43557097794,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 205.60945860214417,
+        "eta0_arcsec": 178.4276185628042,
+        "dxi_dt_arcsec_per_day": 832.9567572994024,
+        "deta_dt_arcsec_per_day": -3419.7002170388364,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.13378904023469151,
+        "chi2": 0.4046988713431093,
+        "dof": 2,
+        "reduced_chi2": 0.20234943567155464,
+        "static_chi2": 418234.9181088323,
+        "delta_chi2_static": 418234.51340996096,
+        "speed_arcsec_per_hour": 146.65344716670938,
+        "position_angle_deg": 166.3106959856385,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.5166867831351326,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0004",
+      "detection_indices": [
+        3109,
+        3983,
+        4827
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.199806867253123,
+        23.206632425993146,
+        23.22684743097768
+      ],
+      "dec_deg": [
+        -3.1674086304227083,
+        -3.154645956545214,
+        -3.116010622740665
+      ],
+      "sigma_arcsec": [
+        0.3711553151111932,
+        0.3713096047950863,
+        0.3651368344929593
+      ],
+      "mags": [
+        21.494402727457988,
+        21.204635626544903,
+        20.203984913922767
+      ],
+      "snrs": [
+        4.081588061154006,
+        4.905290577751238,
+        11.2462760012967
+      ],
+      "n_nights": 1,
+      "score": 39.512534896414806,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4943.252642881882,
+              4890.791587877912,
+              4733.581521849975
+            ],
+            "mean_sep_arcsec": 4855.875250869923,
+            "max_sep_arcsec": 4943.252642881882,
+            "chi2": 0.0025411746610478634,
+            "reduced_chi2": 0.0006352936652619658,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 175399.9005508068
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": -241.30416494300968,
+        "eta0_arcsec": 172.0052966377566,
+        "dxi_dt_arcsec_per_day": 1278.1724034280246,
+        "deta_dt_arcsec_per_day": 2436.6716858343475,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.16648705698257965,
+        "chi2": 0.6040424236861659,
+        "dof": 2,
+        "reduced_chi2": 0.30202121184308295,
+        "static_chi2": 175400.5045932305,
+        "delta_chi2_static": 175399.9005508068,
+        "speed_arcsec_per_hour": 114.6484178598357,
+        "position_angle_deg": 27.679556964130683,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.610103771400947,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0005",
+      "detection_indices": [
+        3094,
+        4000,
+        4972
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.263602346696395,
+        23.278307915871054,
+        23.322516387369447
+      ],
+      "dec_deg": [
+        -3.163001491654082,
+        -3.1627005627511413,
+        -3.1612693488428008
+      ],
+      "sigma_arcsec": [
+        0.3742270854008629,
+        0.3682505812248797,
+        0.4500025277977195
+      ],
+      "mags": [
+        21.128988171437257,
+        20.246994397682343,
+        20.339283841341917
+      ],
+      "snrs": [
+        5.082400045458115,
+        7.601367609564051,
+        8.250784464378135
+      ],
+      "n_nights": 1,
+      "score": 39.482412820681475,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4763.351078829579,
+              4720.678756810263,
+              4592.63651579162
+            ],
+            "mean_sep_arcsec": 4692.2221171438205,
+            "max_sep_arcsec": 4763.351078829579,
+            "chi2": 0.0023725384342282237,
+            "reduced_chi2": 0.0005931346085570559,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 136245.74171815344
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 35.64452576504916,
+        "eta0_arcsec": 113.31019484814834,
+        "dxi_dt_arcsec_per_day": 2787.494677941394,
+        "deta_dt_arcsec_per_day": 83.53238869126518,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.21504746273214043,
+        "chi2": 0.9848632390186796,
+        "dof": 2,
+        "reduced_chi2": 0.4924316195093398,
+        "static_chi2": 136246.72658139246,
+        "delta_chi2_static": 136245.74171815344,
+        "speed_arcsec_per_hour": 116.19774990285407,
+        "position_angle_deg": 88.28354059617449,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.7669159968820376,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0006",
+      "detection_indices": [
+        2808,
+        3847,
+        5521
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.35806018637393,
+        23.36680550588688,
+        23.39383392295981
+      ],
+      "dec_deg": [
+        -3.08619214286918,
+        -3.100297729211903,
+        -3.141969000604952
+      ],
+      "sigma_arcsec": [
+        0.3817366746873076,
+        0.3847360426652992,
+        0.3518216132549924
+      ],
+      "mags": [
+        19.98197434001992,
+        21.012626119554294,
+        21.04987392587265
+      ],
+      "snrs": [
+        7.750034946004188,
+        4.61467080859876,
+        12.79289466171724
+      ],
+      "n_nights": 1,
+      "score": 38.94927842276347,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4326.578502949533,
+              4335.784161047472,
+              4364.354498044182
+            ],
+            "mean_sep_arcsec": 4342.2390540137285,
+            "max_sep_arcsec": 4364.354498044182,
+            "chi2": 0.002031324247315695,
+            "reduced_chi2": 0.0005078310618289237,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 233255.67904838105
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 340.3318590106407,
+        "eta0_arcsec": 303.5319511765668,
+        "dxi_dt_arcsec_per_day": 1695.33434129856,
+        "deta_dt_arcsec_per_day": -2640.4086081522996,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.4209171432391968,
+        "chi2": 3.6295217853966255,
+        "dof": 2,
+        "reduced_chi2": 1.8147608926983128,
+        "static_chi2": 233259.30857016644,
+        "delta_chi2_static": 233255.67904838105,
+        "speed_arcsec_per_hour": 130.74251191373114,
+        "position_angle_deg": 147.29658662399748,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.5031578805808214,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0007",
+      "detection_indices": [
+        3265,
+        4134,
+        5030
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.2332708044222,
+        23.24923002060837,
+        23.296993590936967
+      ],
+      "dec_deg": [
+        -3.209009407826076,
+        -3.200954025956578,
+        -3.177074843601344
+      ],
+      "sigma_arcsec": [
+        0.3812895399191542,
+        0.3833198383069807,
+        0.3683647245066917
+      ],
+      "mags": [
+        21.209295618237334,
+        20.40837621858241,
+        20.962552850716367
+      ],
+      "snrs": [
+        4.349830317946916,
+        6.310572546289975,
+        7.700149656361929
+      ],
+      "n_nights": 1,
+      "score": 38.69111908122988,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4956.615862631405,
+              4891.581538585154,
+              4697.841457134359
+            ],
+            "mean_sep_arcsec": 4848.679619450307,
+            "max_sep_arcsec": 4956.615862631405,
+            "chi2": 0.0025341065311857815,
+            "reduced_chi2": 0.0006335266327964454,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 255143.3345791116
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": -66.11605521416844,
+        "eta0_arcsec": -6.758436562826027,
+        "dxi_dt_arcsec_per_day": 3014.132400393154,
+        "deta_dt_arcsec_per_day": 1512.0527780320415,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.1542895607636304,
+        "chi2": 0.4891571790695287,
+        "dof": 2,
+        "reduced_chi2": 0.24457858953476436,
+        "static_chi2": 255143.82373629068,
+        "delta_chi2_static": 255143.3345791116,
+        "speed_arcsec_per_hour": 140.50564521734114,
+        "position_angle_deg": 63.35916694912332,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.5504190752353605,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0008",
+      "detection_indices": [
+        3179,
+        4055,
+        4970
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.251768946625045,
+        23.235553260399925,
+        23.185944524040725
+      ],
+      "dec_deg": [
+        -3.188906580491997,
+        -3.181929931196677,
+        -3.1616894408940275
+      ],
+      "sigma_arcsec": [
+        0.3701300146727513,
+        0.3932604268646934,
+        0.359606150670253
+      ],
+      "mags": [
+        20.67030217583629,
+        21.14594451211844,
+        20.31322338636009
+      ],
+      "snrs": [
+        6.144208701273796,
+        4.363844705062262,
+        11.68847966920262
+      ],
+      "n_nights": 1,
+      "score": 36.703174790595675,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4858.558610515534,
+              4879.971927144553,
+              4952.419881331245
+            ],
+            "mean_sep_arcsec": 4896.983472997111,
+            "max_sep_arcsec": 4952.419881331245,
+            "chi2": 0.0025836327882435926,
+            "reduced_chi2": 0.0006459081970608981,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 267335.6901796871
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": -193.4176127232987,
+        "eta0_arcsec": 58.635771929760466,
+        "dxi_dt_arcsec_per_day": -3117.4987566987447,
+        "deta_dt_arcsec_per_day": 1287.005161912961,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.46583928830356097,
+        "chi2": 4.3950917471736615,
+        "dof": 2,
+        "reduced_chi2": 2.1975458735868307,
+        "static_chi2": 267340.0852714343,
+        "delta_chi2_static": 267335.6901796871,
+        "speed_arcsec_per_hour": 140.52963300103013,
+        "position_angle_deg": 292.4324317685638,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.6834645813493214,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0009",
+      "detection_indices": [
+        123,
+        999,
+        1847
+      ],
+      "obsids": [
+        "ztf_20180823386100_000399_zr_c06_o_q2",
+        "ztf_20180823438866_000399_zr_c06_o_q2",
+        "ztf_20180823481157_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58353.38627311122,
+        58353.439108811326,
+        58353.48133101129
+      ],
+      "ra_deg": [
+        23.33215065779801,
+        23.31885408226007,
+        23.308750150253008
+      ],
+      "dec_deg": [
+        -3.0965147918485854,
+        -3.081433924176806,
+        -3.069367304103957
+      ],
+      "sigma_arcsec": [
+        0.3831737941868468,
+        0.3716436939309048,
+        0.3648864442230495
+      ],
+      "mags": [
+        20.466434368017044,
+        20.84314739205861,
+        20.43985929710803
+      ],
+      "snrs": [
+        6.413347963807413,
+        6.829688880402491,
+        9.93117063938271
+      ],
+      "n_nights": 1,
+      "score": 36.37039514289845,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4587.366325102891,
+              4576.395852175782,
+              4566.961087561126
+            ],
+            "mean_sep_arcsec": 4576.907754946599,
+            "max_sep_arcsec": 4587.366325102891,
+            "chi2": 0.0022846669416696696,
+            "reduced_chi2": 0.0005711667354174174,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 59496.20941530706
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58353.43557097794,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 149.8741757188933,
+        "eta0_arcsec": 400.90916891339424,
+        "dxi_dt_arcsec_per_day": -885.3559115210849,
+        "deta_dt_arcsec_per_day": 1028.1461753061494,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.49048067263782286,
+        "chi2": 5.216708598897856,
+        "dof": 2,
+        "reduced_chi2": 2.608354299448928,
+        "static_chi2": 59501.426123905956,
+        "delta_chi2_static": 59496.20941530706,
+        "speed_arcsec_per_hour": 56.53384630058515,
+        "position_angle_deg": 319.2676431904862,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.860222747320829,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0010",
+      "detection_indices": [
+        390,
+        1349,
+        2288
+      ],
+      "obsids": [
+        "ztf_20180823386100_000399_zr_c06_o_q2",
+        "ztf_20180823438866_000399_zr_c06_o_q2",
+        "ztf_20180823481157_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58353.38627311122,
+        58353.439108811326,
+        58353.48133101129
+      ],
+      "ra_deg": [
+        23.28904391903976,
+        23.254289104352495,
+        23.226859819574194
+      ],
+      "dec_deg": [
+        -3.1801731183544297,
+        -3.2034089241952,
+        -3.22205779909191
+      ],
+      "sigma_arcsec": [
+        0.36769545361571,
+        0.3809624744785609,
+        0.3900198181902063
+      ],
+      "mags": [
+        21.71934989129036,
+        21.643121348495583,
+        20.77509681011248
+      ],
+      "snrs": [
+        4.167005424635899,
+        4.459300430363464,
+        7.852077139745038
+      ],
+      "n_nights": 1,
+      "score": 35.9441226714094,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4908.502922660679,
+              5047.278776487469,
+              5157.5426938640785
+            ],
+            "mean_sep_arcsec": 5037.774797670742,
+            "max_sep_arcsec": 5157.5426938640785,
+            "chi2": 0.002769001151466904,
+            "reduced_chi2": 0.000692250287866726,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 255553.05711254085
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58353.43557097794,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": -77.25837164003572,
+        "eta0_arcsec": -29.07887912741714,
+        "dxi_dt_arcsec_per_day": -2352.121730260885,
+        "deta_dt_arcsec_per_day": -1586.0970913953076,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.33354267285623,
+        "chi2": 2.2950688259627934,
+        "dof": 2,
+        "reduced_chi2": 1.1475344129813967,
+        "static_chi2": 255555.35218136682,
+        "delta_chi2_static": 255553.05711254085,
+        "speed_arcsec_per_hour": 118.20548123467177,
+        "position_angle_deg": 236.00718379931476,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.2338301148032584,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0011",
+      "detection_indices": [
+        2739,
+        3794,
+        4842
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.308716747627543,
+        23.309778789606074,
+        23.312450455468824
+      ],
+      "dec_deg": [
+        -3.069220642917544,
+        -3.0826883306127906,
+        -3.1224430350675454
+      ],
+      "sigma_arcsec": [
+        0.3778041156882742,
+        0.3833825650998964,
+        0.3829812011264087
+      ],
+      "mags": [
+        20.434967969549607,
+        21.264232021135783,
+        21.36391666528922
+      ],
+      "snrs": [
+        6.565512383199876,
+        4.240646810666441,
+        5.582222122780588
+      ],
+      "n_nights": 1,
+      "score": 35.5309812877153,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4415.605929044696,
+              4441.487510661965,
+              4520.730335375805
+            ],
+            "mean_sep_arcsec": 4459.274591694155,
+            "max_sep_arcsec": 4520.730335375805,
+            "chi2": 0.0021424751054654016,
+            "reduced_chi2": 0.0005356187763663504,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 137156.5051753875
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 115.35235567045554,
+        "eta0_arcsec": 368.47025990204946,
+        "dxi_dt_arcsec_per_day": 174.75729938193783,
+        "deta_dt_arcsec_per_day": -2519.478394110468,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.3594301504024125,
+        "chi2": 2.6632093706081528,
+        "dof": 2,
+        "reduced_chi2": 1.3316046853040764,
+        "static_chi2": 137159.1683847581,
+        "delta_chi2_static": 137156.5051753875,
+        "speed_arcsec_per_hour": 105.23049677504189,
+        "position_angle_deg": 176.0321770922227,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.286579600451875,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0012",
+      "detection_indices": [
+        2892,
+        3906,
+        4992
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.386684599223944,
+        23.37967292705605,
+        23.35914482789058
+      ],
+      "dec_deg": [
+        -3.110315977987696,
+        -3.1249058774797835,
+        -3.168062151663124
+      ],
+      "sigma_arcsec": [
+        0.3704254457130704,
+        0.3820750300052379,
+        0.3851848063320339
+      ],
+      "mags": [
+        20.940185722537485,
+        20.61777968149243,
+        21.802366031419364
+      ],
+      "snrs": [
+        5.494598130322291,
+        5.904845500496957,
+        4.423458793985546
+      ],
+      "n_nights": 1,
+      "score": 35.26392019150077,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4314.463568545914,
+              4366.039878179701,
+              4518.265168112417
+            ],
+            "mean_sep_arcsec": 4399.589538279344,
+            "max_sep_arcsec": 4518.265168112417,
+            "chi2": 0.00208608788296979,
+            "reduced_chi2": 0.0005215219707424475,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 198267.06727969108
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 348.4737993245164,
+        "eta0_arcsec": 213.73927493334637,
+        "dxi_dt_arcsec_per_day": -1301.4740823848983,
+        "deta_dt_arcsec_per_day": -2733.9388770733494,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.3554479287455285,
+        "chi2": 2.6475310209016207,
+        "dof": 2,
+        "reduced_chi2": 1.3237655104508104,
+        "static_chi2": 198269.71481071197,
+        "delta_chi2_static": 198267.06727969108,
+        "speed_arcsec_per_hour": 126.16303778007666,
+        "position_angle_deg": 205.45648441895827,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.2893724189603875,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0013",
+      "detection_indices": [
+        2893,
+        4571,
+        4741
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.32991454691944,
+        23.334800239617355,
+        23.34958674392372
+      ],
+      "dec_deg": [
+        -3.1108419644230474,
+        -3.106775395312442,
+        -3.0935942564270302
+      ],
+      "sigma_arcsec": [
+        0.3980764288563214,
+        0.3713625484362557,
+        0.3610847311939785
+      ],
+      "mags": [
+        20.91705336738316,
+        21.41661407101472,
+        21.82002674274363
+      ],
+      "snrs": [
+        4.908160258546096,
+        4.801888968268035,
+        5.7021092936975855
+      ],
+      "n_nights": 1,
+      "score": 34.49260490110072,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4461.064469002329,
+              4434.632536983873,
+              4352.431763729338
+            ],
+            "mean_sep_arcsec": 4416.042923238514,
+            "max_sep_arcsec": 4461.064469002329,
+            "chi2": 0.0021011878377764776,
+            "reduced_chi2": 0.0005252969594441194,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 34611.57753699219
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 215.23175141724334,
+        "eta0_arcsec": 324.2145634271268,
+        "dxi_dt_arcsec_per_day": 931.3261485316101,
+        "deta_dt_arcsec_per_day": 821.4193349389593,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.3947076993686011,
+        "chi2": 3.2134743591551396,
+        "dof": 2,
+        "reduced_chi2": 1.6067371795775698,
+        "static_chi2": 34614.79101135134,
+        "delta_chi2_static": 34611.57753699219,
+        "speed_arcsec_per_hour": 51.74218470828142,
+        "position_angle_deg": 48.5880637246449,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.372531956379215,
+        "n_points": 3
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "tracklet_id": "TRK2-0001",
+      "detection_indices": [
+        3294,
+        4183,
+        5538
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.20829962756288,
+        23.20802492051997,
+        23.20822080382394
+      ],
+      "dec_deg": [
+        -3.2186902601638017,
+        -3.216269115555682,
+        -3.209054365988518
+      ],
+      "sigma_arcsec": [
+        0.4086287913015651,
+        0.3703327627542288,
+        0.3520070014518214
+      ],
+      "mags": [
+        20.61117166331388,
+        20.0681360719291,
+        19.708461895500008
+      ],
+      "snrs": [
+        5.368065551409607,
+        8.095882430216912,
+        22.837941891546976
+      ],
+      "n_nights": 1,
+      "score": 44.62105023929814,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              5045.715114130388,
+              5036.820481016875,
+              5007.507628349328
+            ],
+            "mean_sep_arcsec": 5030.014407832197,
+            "max_sep_arcsec": 5045.715114130388,
+            "chi2": 0.0027257827379374975,
+            "reduced_chi2": 0.0006814456844843744,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 4738.741197621414
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": -251.78597991638523,
+        "eta0_arcsec": -75.13265903003933,
+        "dxi_dt_arcsec_per_day": 1.005067585478634,
+        "deta_dt_arcsec_per_day": 456.3218410931784,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.4179469253488198,
+        "chi2": 3.5298946972886025,
+        "dof": 2,
+        "reduced_chi2": 1.7649473486443013,
+        "static_chi2": 4742.271092318703,
+        "delta_chi2_static": 4738.741197621414,
+        "speed_arcsec_per_hour": 19.013456164297576,
+        "position_angle_deg": 0.12619610210916452,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.4236050005998007,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0001",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8995246246368162,
+        "trajectory": 0.4116842171185663,
+        "snr": 0.15479412151084562,
+        "motion": 0.8861725130767617,
+        "morphology": 0.3333333333333333,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0001",
+      "detection_indices": [
+        348,
+        431,
+        518
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.22708074133418,
+        23.226455168014617,
+        23.224754263522964
+      ],
+      "dec_deg": [
+        -3.2944306218431465,
+        -3.2952644409482508,
+        -3.2983195656123607
+      ],
+      "sigma_arcsec": [
+        0.3628240622554823,
+        0.3654837442754532,
+        0.3588029751754659
+      ],
+      "mags": [
+        20.29347173296152,
+        20.728485149321543,
+        20.494195970170782
+      ],
+      "snrs": [
+        8.332491425510751,
+        6.816032143588672,
+        11.250387849539456
+      ],
+      "n_nights": 1,
+      "score": 41.94852468433642,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              5190.073698558444,
+              5190.187691769481,
+              5191.405987560412
+            ],
+            "mean_sep_arcsec": 5190.555792629446,
+            "max_sep_arcsec": 5191.405987560412,
+            "chi2": 0.0029025171467524195,
+            "reduced_chi2": 0.0007256292866881049,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 1123.385208303134
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.28160972155736,
+        "tangent_dec_deg": -3.192724930654893,
+        "xi0_arcsec": -199.51592945434018,
+        "eta0_arcsec": -371.8157975688767,
+        "dxi_dt_arcsec_per_day": -109.39709417683032,
+        "deta_dt_arcsec_per_day": -186.29582601780638,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.23525845673685677,
+        "chi2": 1.2509310249830212,
+        "dof": 2,
+        "reduced_chi2": 0.6254655124915106,
+        "static_chi2": 1124.636139328117,
+        "delta_chi2_static": 1123.385208303134,
+        "speed_arcsec_per_hour": 9.00172234734745,
+        "position_angle_deg": 210.42241295545165,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.8801287011678217,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0002",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.9102513396350252,
+        "trajectory": 0.7915114958361631,
+        "snr": 0.16662457127553756,
+        "motion": 0.5866176226871684,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0002",
+      "detection_indices": [
+        356,
+        1320,
+        2260
+      ],
+      "obsids": [
+        "ztf_20180823386100_000399_zr_c06_o_q2",
+        "ztf_20180823438866_000399_zr_c06_o_q2",
+        "ztf_20180823481157_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58353.38627311122,
+        58353.439108811326,
+        58353.48133101129
+      ],
+      "ra_deg": [
+        23.21373316162446,
+        23.217796596613628,
+        23.22119676845496
+      ],
+      "dec_deg": [
+        -3.169631624860758,
+        -3.194459145260503,
+        -3.214132272814408
+      ],
+      "sigma_arcsec": [
+        0.3839859635351721,
+        0.3720770741629318,
+        0.3653350877355388
+      ],
+      "mags": [
+        21.086989142867925,
+        20.832592837304773,
+        20.01992828249677
+      ],
+      "snrs": [
+        4.942779287582765,
+        6.678612773644261,
+        11.899132376475483
+      ],
+      "n_nights": 1,
+      "score": 40.77810857817046,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              5078.736995364573,
+              5119.732607594447,
+              5152.411692495532
+            ],
+            "mean_sep_arcsec": 5116.960431818184,
+            "max_sep_arcsec": 5152.411692495532,
+            "chi2": 0.0028557035949564563,
+            "reduced_chi2": 0.0007139258987391141,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 94058.2393876391
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58353.43557097794,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": -218.00278947984563,
+        "eta0_arcsec": 3.8162687601543666,
+        "dxi_dt_arcsec_per_day": 282.18675028527656,
+        "deta_dt_arcsec_per_day": -1685.444056423823,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.2131028216097715,
+        "chi2": 0.9821536406807909,
+        "dof": 2,
+        "reduced_chi2": 0.49107682034039546,
+        "static_chi2": 94059.22154127978,
+        "delta_chi2_static": 94058.2393876391,
+        "speed_arcsec_per_hour": 71.20431075739506,
+        "position_angle_deg": 170.49536570564024,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.8070368858716518,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0003",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8970327511958118,
+        "trajectory": 0.8363077265532015,
+        "snr": 0.08393063868221304,
+        "motion": 0.8978915173991034,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0003",
+      "detection_indices": [
+        126,
+        1184,
+        2173
+      ],
+      "obsids": [
+        "ztf_20180823386100_000399_zr_c06_o_q2",
+        "ztf_20180823438866_000399_zr_c06_o_q2",
+        "ztf_20180823481157_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58353.38627311122,
+        58353.439108811326,
+        58353.48133101129
+      ],
+      "ra_deg": [
+        23.32401539400869,
+        23.33621130732335,
+        23.34605154744981
+      ],
+      "dec_deg": [
+        -3.0973922432631302,
+        -3.147638217607938,
+        -3.187683558232871
+      ],
+      "sigma_arcsec": [
+        0.366737531170841,
+        0.3630822769325517,
+        0.3664152175431458
+      ],
+      "mags": [
+        21.679499289325427,
+        20.88186662272613,
+        20.397578298119228
+      ],
+      "snrs": [
+        4.330489456671801,
+        7.589940527242363,
+        10.111329746565964
+      ],
+      "n_nights": 1,
+      "score": 40.61118099389696,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4610.862146802758,
+              4696.6758207644225,
+              4768.553707248486
+            ],
+            "mean_sep_arcsec": 4692.030558271888,
+            "max_sep_arcsec": 4768.553707248486,
+            "chi2": 0.0024014542726982077,
+            "reduced_chi2": 0.0006003635681745519,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 418234.51340996096
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58353.43557097794,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 205.60945860214417,
+        "eta0_arcsec": 178.4276185628042,
+        "dxi_dt_arcsec_per_day": 832.9567572994024,
+        "deta_dt_arcsec_per_day": -3419.7002170388364,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.13378904023469151,
+        "chi2": 0.4046988713431093,
+        "dof": 2,
+        "reduced_chi2": 0.20234943567155464,
+        "static_chi2": 418234.9181088323,
+        "delta_chi2_static": 418234.51340996096,
+        "speed_arcsec_per_hour": 146.65344716670938,
+        "position_angle_deg": 166.3106959856385,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.5166867831351326,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0004",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.905121117795506,
+        "trajectory": 0.9325501881094818,
+        "snr": 0.12949702636211816,
+        "motion": 0.6143534509917394,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0004",
+      "detection_indices": [
+        3109,
+        3983,
+        4827
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.199806867253123,
+        23.206632425993146,
+        23.22684743097768
+      ],
+      "dec_deg": [
+        -3.1674086304227083,
+        -3.154645956545214,
+        -3.116010622740665
+      ],
+      "sigma_arcsec": [
+        0.3711553151111932,
+        0.3713096047950863,
+        0.3651368344929593
+      ],
+      "mags": [
+        21.494402727457988,
+        21.204635626544903,
+        20.203984913922767
+      ],
+      "snrs": [
+        4.081588061154006,
+        4.905290577751238,
+        11.2462760012967
+      ],
+      "n_nights": 1,
+      "score": 39.512534896414806,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4943.252642881882,
+              4890.791587877912,
+              4733.581521849975
+            ],
+            "mean_sep_arcsec": 4855.875250869923,
+            "max_sep_arcsec": 4943.252642881882,
+            "chi2": 0.0025411746610478634,
+            "reduced_chi2": 0.0006352936652619658,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 175399.9005508068
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": -241.30416494300968,
+        "eta0_arcsec": 172.0052966377566,
+        "dxi_dt_arcsec_per_day": 1278.1724034280246,
+        "deta_dt_arcsec_per_day": 2436.6716858343475,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.16648705698257965,
+        "chi2": 0.6040424236861659,
+        "dof": 2,
+        "reduced_chi2": 0.30202121184308295,
+        "static_chi2": 175400.5045932305,
+        "delta_chi2_static": 175399.9005508068,
+        "speed_arcsec_per_hour": 114.6484178598357,
+        "position_angle_deg": 27.679556964130683,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.610103771400947,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0005",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8983495498411526,
+        "trajectory": 0.8993262627189723,
+        "snr": 0.0,
+        "motion": 0.7209717757930733,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0005",
+      "detection_indices": [
+        3094,
+        4000,
+        4972
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.263602346696395,
+        23.278307915871054,
+        23.322516387369447
+      ],
+      "dec_deg": [
+        -3.163001491654082,
+        -3.1627005627511413,
+        -3.1612693488428008
+      ],
+      "sigma_arcsec": [
+        0.3742270854008629,
+        0.3682505812248797,
+        0.4500025277977195
+      ],
+      "mags": [
+        21.128988171437257,
+        20.246994397682343,
+        20.339283841341917
+      ],
+      "snrs": [
+        5.082400045458115,
+        7.601367609564051,
+        8.250784464378135
+      ],
+      "n_nights": 1,
+      "score": 39.482412820681475,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4763.351078829579,
+              4720.678756810263,
+              4592.63651579162
+            ],
+            "mean_sep_arcsec": 4692.2221171438205,
+            "max_sep_arcsec": 4763.351078829579,
+            "chi2": 0.0023725384342282237,
+            "reduced_chi2": 0.0005931346085570559,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 136245.74171815344
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 35.64452576504916,
+        "eta0_arcsec": 113.31019484814834,
+        "dxi_dt_arcsec_per_day": 2787.494677941394,
+        "deta_dt_arcsec_per_day": 83.53238869126518,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.21504746273214043,
+        "chi2": 0.9848632390186796,
+        "dof": 2,
+        "reduced_chi2": 0.4924316195093398,
+        "static_chi2": 136246.72658139246,
+        "delta_chi2_static": 136245.74171815344,
+        "speed_arcsec_per_hour": 116.19774990285407,
+        "position_angle_deg": 88.28354059617449,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.7669159968820376,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0006",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8939613065701959,
+        "trajectory": 0.83585612683022,
+        "snr": 0.13006838047820257,
+        "motion": 0.7152938935732244,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0006",
+      "detection_indices": [
+        2808,
+        3847,
+        5521
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.35806018637393,
+        23.36680550588688,
+        23.39383392295981
+      ],
+      "dec_deg": [
+        -3.08619214286918,
+        -3.100297729211903,
+        -3.141969000604952
+      ],
+      "sigma_arcsec": [
+        0.3817366746873076,
+        0.3847360426652992,
+        0.3518216132549924
+      ],
+      "mags": [
+        19.98197434001992,
+        21.012626119554294,
+        21.04987392587265
+      ],
+      "snrs": [
+        7.750034946004188,
+        4.61467080859876,
+        12.79289466171724
+      ],
+      "n_nights": 1,
+      "score": 38.94927842276347,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4326.578502949533,
+              4335.784161047472,
+              4364.354498044182
+            ],
+            "mean_sep_arcsec": 4342.2390540137285,
+            "max_sep_arcsec": 4364.354498044182,
+            "chi2": 0.002031324247315695,
+            "reduced_chi2": 0.0005078310618289237,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 233255.67904838105
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 340.3318590106407,
+        "eta0_arcsec": 303.5319511765668,
+        "dxi_dt_arcsec_per_day": 1695.33434129856,
+        "deta_dt_arcsec_per_day": -2640.4086081522996,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.4209171432391968,
+        "chi2": 3.6295217853966255,
+        "dof": 2,
+        "reduced_chi2": 1.8147608926983128,
+        "static_chi2": 233259.30857016644,
+        "delta_chi2_static": 233255.67904838105,
+        "speed_arcsec_per_hour": 130.74251191373114,
+        "position_angle_deg": 147.29658662399748,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.5031578805808214,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0007",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8832333218752748,
+        "trajectory": 0.3950797024338958,
+        "snr": 0.13750174730020942,
+        "motion": 0.6645891562393735,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0007",
+      "detection_indices": [
+        3265,
+        4134,
+        5030
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.2332708044222,
+        23.24923002060837,
+        23.296993590936967
+      ],
+      "dec_deg": [
+        -3.209009407826076,
+        -3.200954025956578,
+        -3.177074843601344
+      ],
+      "sigma_arcsec": [
+        0.3812895399191542,
+        0.3833198383069807,
+        0.3683647245066917
+      ],
+      "mags": [
+        21.209295618237334,
+        20.40837621858241,
+        20.962552850716367
+      ],
+      "snrs": [
+        4.349830317946916,
+        6.310572546289975,
+        7.700149656361929
+      ],
+      "n_nights": 1,
+      "score": 38.69111908122988,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4956.615862631405,
+              4891.581538585154,
+              4697.841457134359
+            ],
+            "mean_sep_arcsec": 4848.679619450307,
+            "max_sep_arcsec": 4956.615862631405,
+            "chi2": 0.0025341065311857815,
+            "reduced_chi2": 0.0006335266327964454,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 255143.3345791116
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": -66.11605521416844,
+        "eta0_arcsec": -6.758436562826027,
+        "dxi_dt_arcsec_per_day": 3014.132400393154,
+        "deta_dt_arcsec_per_day": 1512.0527780320415,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.1542895607636304,
+        "chi2": 0.4891571790695287,
+        "dof": 2,
+        "reduced_chi2": 0.24457858953476436,
+        "static_chi2": 255143.82373629068,
+        "delta_chi2_static": 255143.3345791116,
+        "speed_arcsec_per_hour": 140.50564521734114,
+        "position_angle_deg": 63.35916694912332,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.5504190752353605,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0008",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8838720858297797,
+        "trajectory": 0.9184738034884119,
+        "snr": 0.06552862731449874,
+        "motion": 0.6331375396927839,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0008",
+      "detection_indices": [
+        3179,
+        4055,
+        4970
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.251768946625045,
+        23.235553260399925,
+        23.185944524040725
+      ],
+      "dec_deg": [
+        -3.188906580491997,
+        -3.181929931196677,
+        -3.1616894408940275
+      ],
+      "sigma_arcsec": [
+        0.3701300146727513,
+        0.3932604268646934,
+        0.359606150670253
+      ],
+      "mags": [
+        20.67030217583629,
+        21.14594451211844,
+        20.31322338636009
+      ],
+      "snrs": [
+        6.144208701273796,
+        4.363844705062262,
+        11.68847966920262
+      ],
+      "n_nights": 1,
+      "score": 36.703174790595675,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4858.558610515534,
+              4879.971927144553,
+              4952.419881331245
+            ],
+            "mean_sep_arcsec": 4896.983472997111,
+            "max_sep_arcsec": 4952.419881331245,
+            "chi2": 0.0025836327882435926,
+            "reduced_chi2": 0.0006459081970608981,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 267335.6901796871
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": -193.4176127232987,
+        "eta0_arcsec": 58.635771929760466,
+        "dxi_dt_arcsec_per_day": -3117.4987566987447,
+        "deta_dt_arcsec_per_day": 1287.005161912961,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.46583928830356097,
+        "chi2": 4.3950917471736615,
+        "dof": 2,
+        "reduced_chi2": 2.1975458735868307,
+        "static_chi2": 267340.0852714343,
+        "delta_chi2_static": 267335.6901796871,
+        "speed_arcsec_per_hour": 140.52963300103013,
+        "position_angle_deg": 292.4324317685638,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.6834645813493214,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0009",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8998142647532125,
+        "trajectory": 0.2674847088043898,
+        "snr": 0.057210435063689814,
+        "motion": 0.6330627403075677,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0009",
+      "detection_indices": [
+        123,
+        999,
+        1847
+      ],
+      "obsids": [
+        "ztf_20180823386100_000399_zr_c06_o_q2",
+        "ztf_20180823438866_000399_zr_c06_o_q2",
+        "ztf_20180823481157_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58353.38627311122,
+        58353.439108811326,
+        58353.48133101129
+      ],
+      "ra_deg": [
+        23.33215065779801,
+        23.31885408226007,
+        23.308750150253008
+      ],
+      "dec_deg": [
+        -3.0965147918485854,
+        -3.081433924176806,
+        -3.069367304103957
+      ],
+      "sigma_arcsec": [
+        0.3831737941868468,
+        0.3716436939309048,
+        0.3648864442230495
+      ],
+      "mags": [
+        20.466434368017044,
+        20.84314739205861,
+        20.43985929710803
+      ],
+      "snrs": [
+        6.413347963807413,
+        6.829688880402491,
+        9.93117063938271
+      ],
+      "n_nights": 1,
+      "score": 36.37039514289845,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4587.366325102891,
+              4576.395852175782,
+              4566.961087561126
+            ],
+            "mean_sep_arcsec": 4576.907754946599,
+            "max_sep_arcsec": 4587.366325102891,
+            "chi2": 0.0022846669416696696,
+            "reduced_chi2": 0.0005711667354174174,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 59496.20941530706
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58353.43557097794,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 149.8741757188933,
+        "eta0_arcsec": 400.90916891339424,
+        "dxi_dt_arcsec_per_day": -885.3559115210849,
+        "deta_dt_arcsec_per_day": 1028.1461753061494,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.49048067263782286,
+        "chi2": 5.216708598897856,
+        "dof": 2,
+        "reduced_chi2": 2.608354299448928,
+        "static_chi2": 59501.426123905956,
+        "delta_chi2_static": 59496.20941530706,
+        "speed_arcsec_per_hour": 56.53384630058515,
+        "position_angle_deg": 319.2676431904862,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.860222747320829,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0010",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8976518658129932,
+        "trajectory": 0.13054856685035732,
+        "snr": 0.09148444402012457,
+        "motion": 0.9568173572415071,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0010",
+      "detection_indices": [
+        390,
+        1349,
+        2288
+      ],
+      "obsids": [
+        "ztf_20180823386100_000399_zr_c06_o_q2",
+        "ztf_20180823438866_000399_zr_c06_o_q2",
+        "ztf_20180823481157_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58353.38627311122,
+        58353.439108811326,
+        58353.48133101129
+      ],
+      "ra_deg": [
+        23.28904391903976,
+        23.254289104352495,
+        23.226859819574194
+      ],
+      "dec_deg": [
+        -3.1801731183544297,
+        -3.2034089241952,
+        -3.22205779909191
+      ],
+      "sigma_arcsec": [
+        0.36769545361571,
+        0.3809624744785609,
+        0.3900198181902063
+      ],
+      "mags": [
+        21.71934989129036,
+        21.643121348495583,
+        20.77509681011248
+      ],
+      "snrs": [
+        4.167005424635899,
+        4.459300430363464,
+        7.852077139745038
+      ],
+      "n_nights": 1,
+      "score": 35.9441226714094,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4908.502922660679,
+              5047.278776487469,
+              5157.5426938640785
+            ],
+            "mean_sep_arcsec": 5037.774797670742,
+            "max_sep_arcsec": 5157.5426938640785,
+            "chi2": 0.002769001151466904,
+            "reduced_chi2": 0.000692250287866726,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 255553.05711254085
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58353.43557097794,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": -77.25837164003572,
+        "eta0_arcsec": -29.07887912741714,
+        "dxi_dt_arcsec_per_day": -2352.121730260885,
+        "deta_dt_arcsec_per_day": -1586.0970913953076,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.33354267285623,
+        "chi2": 2.2950688259627934,
+        "dof": 2,
+        "reduced_chi2": 1.1475344129813967,
+        "static_chi2": 255555.35218136682,
+        "delta_chi2_static": 255553.05711254085,
+        "speed_arcsec_per_hour": 118.20548123467177,
+        "position_angle_deg": 236.00718379931476,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.2338301148032584,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0011",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8843393221734844,
+        "trajectory": 0.6174885290062011,
+        "snr": 0.0,
+        "motion": 0.7080155008959711,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0011",
+      "detection_indices": [
+        2739,
+        3794,
+        4842
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.308716747627543,
+        23.309778789606074,
+        23.312450455468824
+      ],
+      "dec_deg": [
+        -3.069220642917544,
+        -3.0826883306127906,
+        -3.1224430350675454
+      ],
+      "sigma_arcsec": [
+        0.3778041156882742,
+        0.3833825650998964,
+        0.3829812011264087
+      ],
+      "mags": [
+        20.434967969549607,
+        21.264232021135783,
+        21.36391666528922
+      ],
+      "snrs": [
+        6.565512383199876,
+        4.240646810666441,
+        5.582222122780588
+      ],
+      "n_nights": 1,
+      "score": 35.5309812877153,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4415.605929044696,
+              4441.487510661965,
+              4520.730335375805
+            ],
+            "mean_sep_arcsec": 4459.274591694155,
+            "max_sep_arcsec": 4520.730335375805,
+            "chi2": 0.0021424751054654016,
+            "reduced_chi2": 0.0005356187763663504,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 137156.5051753875
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 115.35235567045554,
+        "eta0_arcsec": 368.47025990204946,
+        "dxi_dt_arcsec_per_day": 174.75729938193783,
+        "deta_dt_arcsec_per_day": -2519.478394110468,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.3594301504024125,
+        "chi2": 2.6632093706081528,
+        "dof": 2,
+        "reduced_chi2": 1.3316046853040764,
+        "static_chi2": 137159.1683847581,
+        "delta_chi2_static": 137156.5051753875,
+        "speed_arcsec_per_hour": 105.23049677504189,
+        "position_angle_deg": 176.0321770922227,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.286579600451875,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0012",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8814554269622734,
+        "trajectory": 0.5561317715653078,
+        "snr": 0.029111106139029407,
+        "motion": 0.7566209325778158,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0012",
+      "detection_indices": [
+        2892,
+        3906,
+        4992
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.386684599223944,
+        23.37967292705605,
+        23.35914482789058
+      ],
+      "dec_deg": [
+        -3.110315977987696,
+        -3.1249058774797835,
+        -3.168062151663124
+      ],
+      "sigma_arcsec": [
+        0.3704254457130704,
+        0.3820750300052379,
+        0.3851848063320339
+      ],
+      "mags": [
+        20.940185722537485,
+        20.61777968149243,
+        21.802366031419364
+      ],
+      "snrs": [
+        5.494598130322291,
+        5.904845500496957,
+        4.423458793985546
+      ],
+      "n_nights": 1,
+      "score": 35.26392019150077,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4314.463568545914,
+              4366.039878179701,
+              4518.265168112417
+            ],
+            "mean_sep_arcsec": 4399.589538279344,
+            "max_sep_arcsec": 4518.265168112417,
+            "chi2": 0.00208608788296979,
+            "reduced_chi2": 0.0005215219707424475,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 198267.06727969108
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 348.4737993245164,
+        "eta0_arcsec": 213.73927493334637,
+        "dxi_dt_arcsec_per_day": -1301.4740823848983,
+        "deta_dt_arcsec_per_day": -2733.9388770733494,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.3554479287455285,
+        "chi2": 2.6475310209016207,
+        "dof": 2,
+        "reduced_chi2": 1.3237655104508104,
+        "static_chi2": 198269.71481071197,
+        "delta_chi2_static": 198267.06727969108,
+        "speed_arcsec_per_hour": 126.16303778007666,
+        "position_angle_deg": 205.45648441895827,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.2893724189603875,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0013",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8827499571353745,
+        "trajectory": 0.55874482984973,
+        "snr": 0.02472990651611453,
+        "motion": 0.68004954701919,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0013",
+      "detection_indices": [
+        2893,
+        4571,
+        4741
+      ],
+      "obsids": [
+        "ztf_20180824418819_000399_zr_c06_o_q2",
+        "ztf_20180824437766_000399_zr_c06_o_q2",
+        "ztf_20180824494803_000399_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58354.41900461121,
+        58354.43797451119,
+        58354.49497681112
+      ],
+      "ra_deg": [
+        23.32991454691944,
+        23.334800239617355,
+        23.34958674392372
+      ],
+      "dec_deg": [
+        -3.1108419644230474,
+        -3.106775395312442,
+        -3.0935942564270302
+      ],
+      "sigma_arcsec": [
+        0.3980764288563214,
+        0.3713625484362557,
+        0.3610847311939785
+      ],
+      "mags": [
+        20.91705336738316,
+        21.41661407101472,
+        21.82002674274363
+      ],
+      "snrs": [
+        4.908160258546096,
+        4.801888968268035,
+        5.7021092936975855
+      ],
+      "n_nights": 1,
+      "score": 34.49260490110072,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2026 FN8",
+            "per_epoch_sep_arcsec": [
+              4461.064469002329,
+              4434.632536983873,
+              4352.431763729338
+            ],
+            "mean_sep_arcsec": 4416.042923238514,
+            "max_sep_arcsec": 4461.064469002329,
+            "chi2": 0.0021011878377764776,
+            "reduced_chi2": 0.0005252969594441194,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 34611.57753699219
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58354.450651977844,
+        "tangent_ra_deg": 23.278225734783483,
+        "tangent_dec_deg": -3.1938030606216072,
+        "xi0_arcsec": 215.23175141724334,
+        "eta0_arcsec": 324.2145634271268,
+        "dxi_dt_arcsec_per_day": 931.3261485316101,
+        "deta_dt_arcsec_per_day": 821.4193349389593,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.3947076993686011,
+        "chi2": 3.2134743591551396,
+        "dof": 2,
+        "reduced_chi2": 1.6067371795775698,
+        "static_chi2": 34614.79101135134,
+        "delta_chi2_static": 34611.57753699219,
+        "speed_arcsec_per_hour": 51.74218470828142,
+        "position_angle_deg": 48.5880637246449,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.372531956379215,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F06-0014",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8980535022339204,
+        "trajectory": 0.46442094014081003,
+        "snr": 0.0,
+        "motion": 0.973215500821888,
+        "morphology": 0.3333333333333333,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    }
+  ],
+  "elimination": [
+    {
+      "candidate_id": "NY002-F06-0001",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 1,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 5030.014407832197,
+      "horizons_best_reduced_chi2": 0.0006814456844843744,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0002",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 0,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 5190.555792629446,
+      "horizons_best_reduced_chi2": 0.0007256292866881049,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0003",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 0,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 5116.960431818184,
+      "horizons_best_reduced_chi2": 0.0007139258987391141,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0004",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 0,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 4692.030558271888,
+      "horizons_best_reduced_chi2": 0.0006003635681745519,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0005",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 0,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 4855.875250869923,
+      "horizons_best_reduced_chi2": 0.0006352936652619658,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0006",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 0,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 4692.2221171438205,
+      "horizons_best_reduced_chi2": 0.0005931346085570559,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0007",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 1,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 4342.2390540137285,
+      "horizons_best_reduced_chi2": 0.0005078310618289237,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0008",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 0,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 4848.679619450307,
+      "horizons_best_reduced_chi2": 0.0006335266327964454,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0009",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 0,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 4896.983472997111,
+      "horizons_best_reduced_chi2": 0.0006459081970608981,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0010",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 0,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 4576.907754946599,
+      "horizons_best_reduced_chi2": 0.0005711667354174174,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0011",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 0,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 5037.774797670742,
+      "horizons_best_reduced_chi2": 0.000692250287866726,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0012",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 0,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 4459.274591694155,
+      "horizons_best_reduced_chi2": 0.0005356187763663504,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0013",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 0,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 4399.589538279344,
+      "horizons_best_reduced_chi2": 0.0005215219707424475,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F06-0014",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 1,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2026 FN8",
+      "horizons_best_mean_sep": 4416.042923238514,
+      "horizons_best_reduced_chi2": 0.0005252969594441194,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "low_snr_detection",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    }
+  ]
+}

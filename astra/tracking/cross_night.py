@@ -115,6 +115,7 @@ def solve_cross_night_orbit(
     radial_kicks: tuple[float, ...] = (-0.012, 0.0, 0.012),
     max_nfev: int = 250,
     max_rms_arcsec: float = 1.8,
+    n_seeds: int = 8,
 ) -> CrossNightSolution:
     """Fit a preliminary two-body orbit to astrometry from >=2 nights."""
     mjds = np.asarray(mjds, dtype=np.float64)
@@ -195,7 +196,7 @@ def solve_cross_night_orbit(
     ub = np.array([40.0, 40.0, 40.0, 0.05, 0.05, 0.05])
     seeds = sorted(seeds, key=lambda s: float(np.linalg.norm(residuals(np.clip(s, lb + 1e-6, ub - 1e-6)))))
     best_sol = None
-    for x0 in seeds[:8]:
+    for x0 in seeds[:max(1, n_seeds)]:
         try:
             sol = least_squares(residuals, np.clip(x0, lb + 1e-6, ub - 1e-6),
                                 bounds=(lb, ub), max_nfev=max_nfev,

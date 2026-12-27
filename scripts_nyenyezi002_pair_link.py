@@ -67,8 +67,8 @@ def load_detections(proc: Path):
 def make_nightly_pairs(
     dets: list[dict],
     max_pairs: int = 800,
-    min_snr: float = 5.0,
-    min_motion_sigma: float = 4.0,
+    min_snr: float = 3.5,
+    min_motion_sigma: float = 3.5,
     min_speed_deg_day: float = 0.05,
     max_speed_deg_day: float = 2.0,
 ) -> list[dict]:
@@ -110,7 +110,7 @@ def make_nightly_pairs(
                     speed = sep / 3600.0 / dt
                     if not (min_speed_deg_day <= speed <= max_speed_deg_day):
                         continue
-                    if np.isfinite(da["mag"]) and np.isfinite(db["mag"]) and abs(da["mag"] - db["mag"]) > 0.6:
+                    if np.isfinite(da["mag"]) and np.isfinite(db["mag"]) and abs(da["mag"] - db["mag"]) > 0.8:
                         continue
                     if max(da["fwhm_pix"], db["fwhm_pix"]) / min(da["fwhm_pix"], db["fwhm_pix"]) > 2.0:
                         continue
@@ -181,10 +181,13 @@ def link_field(fid: int) -> dict[str, Any]:
             if sep_pred > radius_deg:
                 continue
             attempts += 1
+            if attempts % 500 == 0:
+                LOGGER.info("Field %02d: %d/%d IOD attempts, %d links so far",
+                            fid, attempts, 6000, len(links))
             if attempts > 6000:
                 break
             sig = np.array([dets[k]["astrometric_sigma_arcsec"] for k in idxs])
-            sol = solve_cross_night_orbit(m, ra, dec, sig)
+            sol = solve_cross_night_orbit(m, ra, dec, sig, max_nfev=100, n_seeds=4)
             if not sol.success or sol.rms_arcsec > 0.8:
                 continue
 

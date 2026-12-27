@@ -12,7 +12,24 @@
 - [x] Google Colab notebook (no GPU)
 - [x] Reproducible YAML configurations and documented research log
 
-## Immediate next research questions (ASTRA-001 → NYENYEZI-002)
+## NYENYEZI-002 status (2026-12-27)
+
+- [x] Phase 1: 15 ranked ZTF ecliptic fields from real IRSA metadata, Gaia DR3
+      crowding and MAST Pan-STARRS coverage.
+- [x] Phase 2: individual (non-co-added) science + difference-image reduction
+      with SHA-256 provenance; fields 1–8 complete (120 exposures).
+- [x] Phase 3: precision association V2, 16× purity gain at unchanged recall
+      (`results/NYENYEZI-002/association_ablation.json`).
+- [x] Phase 3/7: Cartesian range-seeded cross-night orbit determination
+      (synthetic 3-night recovery: exact elements, 0.0002″ RMS).
+- [x] Phases 4/5: SBDB H≤20 two-body prefilter + JPL Horizons + MPC CND
+      elimination; hard quality gates before transparent ranking.
+- [ ] Phases 6–9: cross-survey precovery, candidate dossiers, gallery, ADES
+      draft and campaign manuscript (in progress).
+- [x] Project renamed **NYENYEZI**; published to
+      `https://github.com/kortana78/nyenyezi` (branch `main`).
+
+## Historical research questions (ASTRA-001 → NYENYEZI-002)
 
 1. **Recovery completeness on the targeted field.** Measure how many of the
    Horizons-predicted known objects are recovered, their per-epoch positional
