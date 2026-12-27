@@ -224,3 +224,13 @@ Lead: Isaac Kaimfa. All entries record actual actions and measured outcomes.
   detections have a point-source counterpart ≤1.5″ in the same science
   exposure; requiring it halves the nightly pair count (800→398) and removes
   pure subtraction artefacts.
+* **Initial campaign null result (2026-12-27):** 8 fields / 120 individual
+  exposures / 97,929 sci + 19,048 diff detections; 95 single-night V2
+  tracklets (all chance alignments), 0 known-object links from 6,000
+  physically screened nightly-pair combinations in field 05, 0 gate-passing
+  multi-night candidates. Reported honestly in
+  `results/NYENYEZI-002/campaign_report.md` with a systematic expansion plan.
+  IOD validation on real known asteroid (487340) recovered a 4-point arc at
+  0.193″ RMS, confirming the linking machinery is functional.
+* MPC ITF download (`itf.txt.gz`, 129 MB) was bandwidth-limited (~0.4 MB/min)
+  and aborted; planned as a seed source for expansion once network permits.

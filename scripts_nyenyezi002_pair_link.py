@@ -159,7 +159,7 @@ def make_nightly_pairs(
     return kept
 
 
-def link_field(fid: int) -> dict[str, Any]:
+def link_field(fid: int, max_attempts: int = 6000) -> dict[str, Any]:
     proc = PROC / f"field_{fid:02d}"
     dets, det_df = load_detections(proc)
     exps = json.loads((proc / "exposure_metadata.json").read_text(encoding="utf-8"))
@@ -173,6 +173,8 @@ def link_field(fid: int) -> dict[str, Any]:
     links = []
     t0 = time.time()
     attempts = 0
+    n_fit_ok = 0
+    n_with_extra = 0
     for i in range(len(pairs)):
         pa_pair = pairs[i]
         ia, ib = pa_pair["indices"]
@@ -206,12 +208,13 @@ def link_field(fid: int) -> dict[str, Any]:
             if attempts % 500 == 0:
                 LOGGER.info("Field %02d: %d/%d IOD attempts, %d links so far",
                             fid, attempts, 6000, len(links))
-            if attempts > 6000:
+            if attempts > max_attempts:
                 break
             sig = np.array([dets[k]["astrometric_sigma_arcsec"] for k in idxs])
             sol = solve_cross_night_orbit(m, ra, dec, sig, max_nfev=100, n_seeds=4)
             if not sol.success or sol.rms_arcsec > 0.8:
                 continue
+            n_fit_ok += 1
 
             # Corroboration: search all individual exposures for additional detections.
             p_ra, p_dec, _ = predict_topocentric(
@@ -231,6 +234,7 @@ def link_field(fid: int) -> dict[str, Any]:
                     extra.append(int(g.index[k]))
             if not extra:
                 continue
+            n_with_extra += 1
             idxs = sorted(set(idxs) | set(extra))
             m = np.array([dets[k]["mid_exposure_mjd"] for k in idxs])
             ra = np.array([dets[k]["ra"] for k in idxs])
@@ -273,6 +277,9 @@ def link_field(fid: int) -> dict[str, Any]:
     out = {
         "field_rank": fid,
         "n_nightly_pairs": len(pairs),
+        "n_iod_attempts": attempts,
+        "n_orbit_fits_passing": n_fit_ok,
+        "n_with_arc_extension": n_with_extra,
         "n_orbit_links": len(links),
         "n_unmatched_links": sum(1 for c in links if c["status"] != "known_object_match"),
         "elapsed_s": round(time.time() - t0, 1),
@@ -287,6 +294,7 @@ def link_field(fid: int) -> dict[str, Any]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fields", default="1-7")
+    ap.add_argument("--max-attempts", type=int, default=6000)
     ap.add_argument("--out", default=str(RESULTS / "pair_orbit_candidates.json"))
     args = ap.parse_args()
     summaries = []
@@ -294,7 +302,7 @@ def main() -> None:
         if not (PROC / f"field_{fid:02d}" / "sbdb_field_tracks.npz").exists():
             LOGGER.warning("Field %02d missing SBDB tracks; skipping", fid)
             continue
-        summaries.append(link_field(fid))
+        summaries.append(link_field(fid, max_attempts=args.max_attempts))
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps({"fields": summaries}, indent=2, default=str), encoding="utf-8")
     print("wrote", args.out, flush=True)

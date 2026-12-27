@@ -1,0 +1,11 @@
+{
+  "field_rank": 5,
+  "n_nightly_pairs": 398,
+  "n_iod_attempts": 938,
+  "n_orbit_fits_passing": 0,
+  "n_with_arc_extension": 0,
+  "n_orbit_links": 0,
+  "n_unmatched_links": 0,
+  "elapsed_s": 168.0,
+  "links": []
+}

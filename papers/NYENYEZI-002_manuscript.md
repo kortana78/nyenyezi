@@ -82,9 +82,23 @@ score can override contradictory astronomical evidence.
 
 ## 7. Campaign results, precovery and orbital solutions (Phases 6–8)
 
-*Pending completion of multi-field analysis.* All successful and unsuccessful
-cross-survey searches (ZTF, Pan-STARRS DR2, ATLAS via MPC, other public
-archives) will be tabulated with exact query provenance.
+**Initial campaign null result (2026-12-27):** 8 ranked fields, 120 individual
+exposures, 97,929 science and 19,048 difference-image detections. No credible
+multi-night unmatched asteroid candidate passed the hard quality gates; no
+discovery is claimed. V2 tracklets (95 in fields 01–07) were single-night
+chance star alignments rejected by Horizons/CND. A two-detection nightly pair
++ cross-night orbit screen in the richest field (field 05: 398 science-
+coincident diff pairs, 6,000 physically screened pair combinations) produced
+zero corroborated orbit links.
+
+Continuous quality control confirms the astrometry: among 72 H≤20 known
+objects queried with authoritative Horizons across fields 01–07, 5 were
+recovered at ≥2 epochs (10 detections, mean residual 0.407″, median 0.323″,
+V ≈ 21.3–21.8). No candidate dossiers, gallery figures, orbital solutions or
+ADES rows were generated without a vetted candidate. Systematic expansion
+(high-cadence clustered nights in fields 05/09/13, completion of fields 09–15,
+and ITF-seeded cross-night linking) is documented in
+`results/NYENYEZI-002/campaign_report.md`.
 
 ## 8. Reporting and archival-submission requirements (Phase 9)
 
