@@ -180,3 +180,23 @@ Lead: Isaac Kaimfa. All entries record actual actions and measured outcomes.
   so CND is a *supplementary* check, never sole evidence of novelty.
 * Downloaded JPL SBDB H≤20 asteroid elements (1,517,131 objects) for deep
   known-object elimination beyond ASTRA-001's H<16 set.
+
+## 2026-12-27 — Project renamed NYENYEZI; GitHub publication
+
+* Renamed the project and active campaign to **NYENYEZI / NYENYEZI-002** while
+  preserving ASTRA-001's code, reports, validation metrics and provenance;
+  the `astra/` Python namespace is retained for ASTRA-001 reproducibility.
+* Pushed to `https://github.com/kortana78/nyenyezi` (branch `main`). Large
+  reproducible derived catalogues remain local (SHA-256 manifests + scripts
+  allow full regeneration).
+* Discovered and fixed an exposure-ordering bug: `exposure_metadata.json` for
+  fields 1–4 was unsorted, so V2's consecutive-exposure hypothesis generator
+  skipped valid same-night pairs (field 2 produced 0 tracklets). Defensive sort
+  added in `ztf_field.py` and existing field metadata sorted in place.
+* Added Cartesian range-seeded cross-night orbit determination
+  (`astra/tracking/cross_night.py`): recovers exact three-night synthetic orbit
+  parameters (a=2.65 au, e=0.14, i=9.5°) with 0.0002″ RMS. Two-night arcs show
+  the expected range/eccentricity degeneracy and are flagged as preliminary.
+* Field 01 first-pass analysis: 48 V2 tracklets, 0 Horizons/CND known-object
+  matches, 0 gate-passing candidates (all single-night arcs; cross-night
+  linking required for discovery-grade multi-night candidates).

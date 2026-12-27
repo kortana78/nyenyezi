@@ -202,8 +202,12 @@ def solve_cross_night_orbit(
         return CrossNightSolution(False, *([np.nan] * 7), np.nan, np.nan, np.nan,
                                   None, len(mjds), 1, 0.0, "solver failed")
     sol = best_sol[1]
-    a, e, inc, om, w, ma = state_to_elements(sol.x[:3], sol.x[3:], epoch)
-    ra_p, dec_p, _ = predict_topocentric(a, e, inc, om, w, ma, epoch, jd_utc)
+    try:
+        a, e, inc, om, w, ma = state_to_elements(sol.x[:3], sol.x[3:], epoch)
+        ra_p, dec_p, _ = predict_topocentric(a, e, inc, om, w, ma, epoch, jd_utc)
+    except (ValueError, FloatingPointError):
+        return CrossNightSolution(False, *([np.nan] * 7), np.nan, np.nan, np.nan,
+                                  None, len(mjds), 1, 0.0, "unbound_or_degenerate_solution")
     sep = np.asarray(angular_separation_arcsec(ra_deg, dec_deg, ra_p, dec_p))
     rms = float(np.sqrt(np.mean(sep ** 2)))
     chi2 = float(np.sum((sol.fun.reshape(2, -1)) ** 2))

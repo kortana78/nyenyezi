@@ -21,7 +21,7 @@ from astra.core.provenance import ObservationRecord
 from astra.detection.sep_detector import Detection, extract_sources
 from astra.ingestion.ztf import IngestionError, ZTFIngestor
 from astra.preprocessing.fits_io import preprocess_exposure
-from astra.selection.field_selection import select_cadence_exposures
+from astra.selection.field_selection import select_cadence_exposures, select_high_cadence_exposures
 
 LOGGER = logging.getLogger(__name__)
 PRODUCTS = ("sciimg.fits", "mskimg.fits", "scimrefdiffimg.fits.fz")
@@ -56,7 +56,15 @@ def ingest_and_extract_field(
     f_str, ccd_str, qid_str = sub.split("/")
     key = (int(f_str), int(ccd_str[1:]), int(qid_str[1:]))
     sub_records = [r for r in records if (r.field, r.ccdid, r.qid) == key]
-    chosen = select_cadence_exposures(sub_records, max_exposures=max_exposures)
+    chosen = sorted(
+        select_high_cadence_exposures(sub_records, max_exposures=max_exposures),
+        key=lambda r: r.mid_exposure_mjd,
+    )
+    if len({int(np.floor(r.mid_exposure_mjd - 0.5)) for r in chosen}) < 3:
+        chosen = sorted(
+            select_cadence_exposures(sub_records, max_exposures=max_exposures),
+            key=lambda r: r.mid_exposure_mjd,
+        )
     LOGGER.info("Field %02d (%s): %d subfield exposures, selected %d",
                 fid, sub, len(sub_records), len(chosen))
     if len(chosen) < 4:

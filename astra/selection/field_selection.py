@@ -311,6 +311,85 @@ def select_cadence_exposures(
     return sorted(chosen, key=lambda r: r.mid_exposure_mjd)
 
 
+def select_high_cadence_exposures(
+    records: list[ObservationRecord],
+    max_exposures: int = 21,
+    max_nights: int = 7,
+    min_gap_min: float = 3.0,
+    max_gap_min: float = 90.0,
+    cluster_days: float = 160.0,
+) -> list[ObservationRecord]:
+    """Select nights with 2-3 well-spaced same-filter exposures for orbit linking.
+
+    Unlike uniform temporal spreading, this maximises the number of *usable*
+    nightly 2/3-point arcs within a bounded time window so that cross-night
+    orbit determination can link them into multi-night candidates.
+    """
+    if not records:
+        return []
+    by_night: dict[int, list[ObservationRecord]] = {}
+    for r in records:
+        by_night.setdefault(int(math.floor(r.mid_exposure_mjd - 0.5)), []).append(r)
+
+    def quality(r: ObservationRecord) -> float:
+        seeing = r.seeing if (r.seeing and r.seeing > 0) else 6.0
+        maglim = r.maglimit if (r.maglimit and np.isfinite(r.maglimit)) else 18.0
+        pen = 0.0 if r.infobits == 0 else 3.0
+        return maglim - 2.0 * seeing - 10.0 * (r.airmass - 1.0 if r.airmass else 0.0) - pen
+
+    night_scores = []
+    for night, recs in by_night.items():
+        recs = sorted(recs, key=lambda r: r.mid_exposure_mjd)
+        triplets = []
+        pairs = []
+        for a_i, a in enumerate(recs):
+            for b_i in range(a_i + 1, len(recs)):
+                b = recs[b_i]
+                g = (b.mid_exposure_mjd - a.mid_exposure_mjd) * 1440.0
+                if not (min_gap_min <= g <= max_gap_min and a.filtercode == b.filtercode):
+                    continue
+                pairs.append((quality(a) + quality(b), [a, b]))
+                for c in recs[b_i + 1:]:
+                    g2 = (c.mid_exposure_mjd - b.mid_exposure_mjd) * 1440.0
+                    if min_gap_min <= g2 <= max_gap_min and b.filtercode == c.filtercode:
+                        triplets.append((quality(a) + quality(b) + quality(c), [a, b, c]))
+        triplets.sort(key=lambda x: -x[0])
+        pairs.sort(key=lambda x: -x[0])
+        if triplets:
+            night_scores.append({"night": night, "seq": triplets[0][1], "score": 3.0 + triplets[0][0] / 20.0})
+        elif pairs:
+            night_scores.append({"night": night, "seq": pairs[0][1], "score": 1.0 + pairs[0][0] / 20.0})
+    if not night_scores:
+        return sorted(records, key=lambda r: -quality(r))[:max_exposures]
+    night_scores.sort(key=lambda ni: ni["night"])
+    # Choose the densest time-clustered window of up to max_nights.
+    best_window = None
+    best_sum = -np.inf
+    for start in range(len(night_scores)):
+        total = 0.0
+        for end in range(start, min(start + max_nights, len(night_scores))):
+            if night_scores[end]["night"] - night_scores[start]["night"] > cluster_days:
+                break
+            total += night_scores[end]["score"]
+            if total > best_sum:
+                best_sum = total
+                best_window = night_scores[start:end + 1]
+    chosen: list[ObservationRecord] = []
+    seen: set[str] = set()
+    for ni in (best_window or []):
+        for r in ni["seq"][:max(0, max_exposures - len(chosen))]:
+            if r.obsid not in seen:
+                chosen.append(r)
+                seen.add(r.obsid)
+    for r in sorted(records, key=lambda x: -quality(x)):
+        if len(chosen) >= max_exposures:
+            break
+        if r.obsid not in seen:
+            chosen.append(r)
+            seen.add(r.obsid)
+    return sorted(chosen, key=lambda r: r.mid_exposure_mjd)
+
+
 def score_candidate_field(
     ra_deg: float,
     dec_deg: float,

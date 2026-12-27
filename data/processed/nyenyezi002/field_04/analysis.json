@@ -1,0 +1,810 @@
+{
+  "field_rank": 4,
+  "ra_deg": 355.3073199526,
+  "dec_deg": 11.20795448093,
+  "n_exposures": 15,
+  "n_detections": 15538,
+  "n_diff_detections": 2111,
+  "n_tracklets_diff_only": 1,
+  "n_tracklets_all": 2,
+  "n_unique_tracklets": 3,
+  "n_sbdb_field_tracks": 12040,
+  "n_unique_horizons_designations_queried": 52,
+  "timing_s": {
+    "assoc_diff": 0.1,
+    "assoc_all": 0.5,
+    "sbdb": 77.3
+  },
+  "config_assoc": {
+    "min_detections": 3,
+    "min_exposures": 3,
+    "min_nights_for_cross_night": 2,
+    "min_time_baseline_hours": 0.08,
+    "max_pair_dt_days": 0.35,
+    "min_pair_dt_hours": 0.06,
+    "min_speed_deg_per_day": 0.06,
+    "max_speed_deg_per_day": 1.5,
+    "pair_motion_sigma": 4.0,
+    "min_pair_motion_arcsec": 1.5,
+    "association_sigma": 3.0,
+    "accel_allowance_deg_per_day2": 0.15,
+    "max_consensus_gap_days": 1.0,
+    "max_association_radius_arcsec": 15.0,
+    "max_neighbours": 3,
+    "max_combinations": 8,
+    "vel_bin_arcsec_per_day": 60.0,
+    "max_seeds_per_vel_bin": 3,
+    "max_promising": 4000,
+    "max_residual_rms_arcsec": 1.8,
+    "max_reduced_chi2": 3.0,
+    "max_point_residual_sigma": 4.0,
+    "min_static_delta_chi2": 25.0,
+    "quad_min_points": 4,
+    "quad_min_baseline_days": 0.03,
+    "quad_delta_chi2_min": 9.0,
+    "accel_max_deg_per_day2": 2.0,
+    "max_mag_scatter": 0.6,
+    "fwhm_consistency_sigma": 4.0,
+    "reject_bad_qc": true,
+    "enable_conflict_resolution": true,
+    "enable_merging": true,
+    "enable_cross_night": true,
+    "enable_pair_motion_gate": true,
+    "enable_time_dependent_radius": true,
+    "enable_quadratic": true,
+    "enable_photometric_qc": true,
+    "enable_multi_neighbour": true
+  },
+  "config_rank": {
+    "min_detections": 3,
+    "min_exposures": 3,
+    "min_nights": 2,
+    "max_reduced_chi2": 3.0,
+    "max_residual_rms_arcsec": 1.8,
+    "min_static_delta_chi2": 25.0,
+    "min_snr": 5.0,
+    "max_astrometric_sigma_arcsec": 0.9,
+    "min_speed_deg_per_day": 0.06,
+    "max_speed_deg_per_day": 1.5,
+    "max_accel_deg_per_day2": 2.0,
+    "require_diff_detections": 2,
+    "require_clean_cnd": true,
+    "require_clean_horizons": true,
+    "w_nights": 0.22,
+    "w_detections": 0.16,
+    "w_astrometry": 0.14,
+    "w_trajectory": 0.16,
+    "w_snr": 0.1,
+    "w_motion": 0.06,
+    "w_morphology": 0.06,
+    "w_known_elimination": 0.06,
+    "w_orbit": 0.04
+  },
+  "tracklets": [
+    {
+      "tracklet_id": "TRK2-0001",
+      "detection_indices": [
+        969,
+        1963,
+        3010
+      ],
+      "obsids": [
+        "ztf_20180805400116_000549_zr_c06_o_q2",
+        "ztf_20180805404248_000549_zr_c06_o_q2",
+        "ztf_20180805418183_000549_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58335.40028931108,
+        58335.40442131088,
+        58335.41848381097
+      ],
+      "ra_deg": [
+        355.34307129102393,
+        355.3430902387832,
+        355.3441123562767
+      ],
+      "dec_deg": [
+        11.15720813802096,
+        11.157208208912838,
+        11.15626180582084
+      ],
+      "sigma_arcsec": [
+        0.3577682580193521,
+        0.3565465798632581,
+        0.3604267268652648
+      ],
+      "mags": [
+        20.324089336462634,
+        20.638587436316374,
+        20.421780469340995
+      ],
+      "snrs": [
+        11.797027664846665,
+        10.419839877160298,
+        10.794760203148376
+      ],
+      "n_nights": 1,
+      "score": 33.134259544682806,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2016 GW342",
+            "per_epoch_sep_arcsec": [
+              1134.153092387707,
+              1134.7182737284247,
+              1141.3558401132739
+            ],
+            "mean_sep_arcsec": 1136.7424020764686,
+            "max_sep_arcsec": 1141.3558401132739,
+            "chi2": 0.005228951549344761,
+            "reduced_chi2": 0.0013072378873361904,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 122.82683932093539
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58335.407731477644,
+        "tangent_ra_deg": 355.2980208543595,
+        "tangent_dec_deg": 11.208048108749686,
+        "xi0_arcsec": 160.36298782783197,
+        "eta0_arcsec": -184.14555867761555,
+        "dxi_dt_arcsec_per_day": 216.06409783033885,
+        "deta_dt_arcsec_per_day": -201.25398054353983,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.49026964124724176,
+        "chi2": 5.654238259988403,
+        "dof": 2,
+        "reduced_chi2": 2.8271191299942013,
+        "static_chi2": 128.4810775809238,
+        "delta_chi2_static": 122.82683932093539,
+        "speed_arcsec_per_hour": 12.303092080845085,
+        "position_angle_deg": 132.96749460971733,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.8488264106557781,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0001",
+      "detection_indices": [
+        58,
+        160,
+        289
+      ],
+      "obsids": [
+        "ztf_20180805400116_000549_zr_c06_o_q2",
+        "ztf_20180805404248_000549_zr_c06_o_q2",
+        "ztf_20180805418183_000549_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58335.40028931108,
+        58335.40442131088,
+        58335.41848381097
+      ],
+      "ra_deg": [
+        355.34307129102393,
+        355.3430902387832,
+        355.3441123562767
+      ],
+      "dec_deg": [
+        11.15720813802096,
+        11.157208208912838,
+        11.15626180582084
+      ],
+      "sigma_arcsec": [
+        0.3577682580193521,
+        0.3565465798632581,
+        0.3604267268652648
+      ],
+      "mags": [
+        20.324089336462634,
+        20.638587436316374,
+        20.421780469340995
+      ],
+      "snrs": [
+        11.797027664846665,
+        10.419839877160298,
+        10.794760203148376
+      ],
+      "n_nights": 1,
+      "score": 33.13425939043039,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2016 GW342",
+            "per_epoch_sep_arcsec": [
+              1134.153092387707,
+              1134.7182737284247,
+              1141.3558401132739
+            ],
+            "mean_sep_arcsec": 1136.7424020764686,
+            "max_sep_arcsec": 1141.3558401132739,
+            "chi2": 0.005228951549344761,
+            "reduced_chi2": 0.0013072378873361904,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 122.82683643517758
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58335.407731477644,
+        "tangent_ra_deg": 355.29812970567247,
+        "tangent_dec_deg": 11.2077547110738,
+        "xi0_arcsec": 159.9785278385237,
+        "eta0_arcsec": -183.08938508723466,
+        "dxi_dt_arcsec_per_day": 216.06402109508863,
+        "deta_dt_arcsec_per_day": -201.2540578365182,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.4902696354237635,
+        "chi2": 5.654238125665038,
+        "dof": 2,
+        "reduced_chi2": 2.827119062832519,
+        "static_chi2": 128.48107456084261,
+        "delta_chi2_static": 122.82683643517758,
+        "speed_arcsec_per_hour": 12.303091936317406,
+        "position_angle_deg": 132.96751573317135,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.8488263886951306,
+        "n_points": 3
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0002",
+      "detection_indices": [
+        16,
+        1885,
+        1997
+      ],
+      "obsids": [
+        "ztf_20180805400116_000549_zr_c06_o_q2",
+        "ztf_20180805404248_000549_zr_c06_o_q2",
+        "ztf_20180805418183_000549_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58335.40028931108,
+        58335.40442131088,
+        58335.41848381097
+      ],
+      "ra_deg": [
+        355.2024740612688,
+        355.20245203943745,
+        355.2022527776521
+      ],
+      "dec_deg": [
+        11.328992733930155,
+        11.329098151539352,
+        11.330109757426616
+      ],
+      "sigma_arcsec": [
+        0.3721442737767229,
+        0.3670686058814952,
+        0.3821481408478102
+      ],
+      "mags": [
+        20.70241229682894,
+        20.702066640583222,
+        20.74778707394789
+      ],
+      "snrs": [
+        7.203678486243313,
+        8.083678928168364,
+        6.606201930928375
+      ],
+      "n_nights": 1,
+      "score": 26.657355453527103,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2016 GW342",
+            "per_epoch_sep_arcsec": [
+              351.21216580762876,
+              351.1673357362588,
+              348.6975370578721
+            ],
+            "mean_sep_arcsec": 350.35901286725317,
+            "max_sep_arcsec": 351.21216580762876,
+            "chi2": 0.0004967281296541616,
+            "reduced_chi2": 0.0001241820324135404,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 70.2082906756175
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58335.407731477644,
+        "tangent_ra_deg": 355.2980208543595,
+        "tangent_dec_deg": 11.208048108749686,
+        "xi0_arcsec": -337.55240386538566,
+        "eta0_arcsec": 436.9192495477819,
+        "dxi_dt_arcsec_per_day": -44.65410656962107,
+        "deta_dt_arcsec_per_day": 230.6640186243448,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.24416238082737746,
+        "chi2": 1.3102532867046728,
+        "dof": 2,
+        "reduced_chi2": 0.6551266433523364,
+        "static_chi2": 71.51854396232218,
+        "delta_chi2_static": 70.2082906756175,
+        "speed_arcsec_per_hour": 9.789439349641938,
+        "position_angle_deg": 349.0436729314111,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.8857916487162283,
+        "n_points": 3
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "tracklet_id": "TRK2-0001",
+      "detection_indices": [
+        969,
+        1963,
+        3010
+      ],
+      "obsids": [
+        "ztf_20180805400116_000549_zr_c06_o_q2",
+        "ztf_20180805404248_000549_zr_c06_o_q2",
+        "ztf_20180805418183_000549_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58335.40028931108,
+        58335.40442131088,
+        58335.41848381097
+      ],
+      "ra_deg": [
+        355.34307129102393,
+        355.3430902387832,
+        355.3441123562767
+      ],
+      "dec_deg": [
+        11.15720813802096,
+        11.157208208912838,
+        11.15626180582084
+      ],
+      "sigma_arcsec": [
+        0.3577682580193521,
+        0.3565465798632581,
+        0.3604267268652648
+      ],
+      "mags": [
+        20.324089336462634,
+        20.638587436316374,
+        20.421780469340995
+      ],
+      "snrs": [
+        11.797027664846665,
+        10.419839877160298,
+        10.794760203148376
+      ],
+      "n_nights": 1,
+      "score": 33.134259544682806,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2016 GW342",
+            "per_epoch_sep_arcsec": [
+              1134.153092387707,
+              1134.7182737284247,
+              1141.3558401132739
+            ],
+            "mean_sep_arcsec": 1136.7424020764686,
+            "max_sep_arcsec": 1141.3558401132739,
+            "chi2": 0.005228951549344761,
+            "reduced_chi2": 0.0013072378873361904,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 122.82683932093539
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58335.407731477644,
+        "tangent_ra_deg": 355.2980208543595,
+        "tangent_dec_deg": 11.208048108749686,
+        "xi0_arcsec": 160.36298782783197,
+        "eta0_arcsec": -184.14555867761555,
+        "dxi_dt_arcsec_per_day": 216.06409783033885,
+        "deta_dt_arcsec_per_day": -201.25398054353983,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.49026964124724176,
+        "chi2": 5.654238259988403,
+        "dof": 2,
+        "reduced_chi2": 2.8271191299942013,
+        "static_chi2": 128.4810775809238,
+        "delta_chi2_static": 122.82683932093539,
+        "speed_arcsec_per_hour": 12.303092080845085,
+        "position_angle_deg": 132.96749460971733,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.8488264106557781,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F04-0001",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.9174739171152114,
+        "trajectory": 0.057626956668599516,
+        "snr": 0.28973801015741885,
+        "motion": 0.722253999214395,
+        "morphology": 1.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0001",
+      "detection_indices": [
+        58,
+        160,
+        289
+      ],
+      "obsids": [
+        "ztf_20180805400116_000549_zr_c06_o_q2",
+        "ztf_20180805404248_000549_zr_c06_o_q2",
+        "ztf_20180805418183_000549_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58335.40028931108,
+        58335.40442131088,
+        58335.41848381097
+      ],
+      "ra_deg": [
+        355.34307129102393,
+        355.3430902387832,
+        355.3441123562767
+      ],
+      "dec_deg": [
+        11.15720813802096,
+        11.157208208912838,
+        11.15626180582084
+      ],
+      "sigma_arcsec": [
+        0.3577682580193521,
+        0.3565465798632581,
+        0.3604267268652648
+      ],
+      "mags": [
+        20.324089336462634,
+        20.638587436316374,
+        20.421780469340995
+      ],
+      "snrs": [
+        11.797027664846665,
+        10.419839877160298,
+        10.794760203148376
+      ],
+      "n_nights": 1,
+      "score": 33.13425939043039,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2016 GW342",
+            "per_epoch_sep_arcsec": [
+              1134.153092387707,
+              1134.7182737284247,
+              1141.3558401132739
+            ],
+            "mean_sep_arcsec": 1136.7424020764686,
+            "max_sep_arcsec": 1141.3558401132739,
+            "chi2": 0.005228951549344761,
+            "reduced_chi2": 0.0013072378873361904,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 122.82683643517758
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58335.407731477644,
+        "tangent_ra_deg": 355.29812970567247,
+        "tangent_dec_deg": 11.2077547110738,
+        "xi0_arcsec": 159.9785278385237,
+        "eta0_arcsec": -183.08938508723466,
+        "dxi_dt_arcsec_per_day": 216.06402109508863,
+        "deta_dt_arcsec_per_day": -201.2540578365182,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.4902696354237635,
+        "chi2": 5.654238125665038,
+        "dof": 2,
+        "reduced_chi2": 2.827119062832519,
+        "static_chi2": 128.48107456084261,
+        "delta_chi2_static": 122.82683643517758,
+        "speed_arcsec_per_hour": 12.303091936317406,
+        "position_angle_deg": 132.96751573317135,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 1.8488263886951306,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F04-0002",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.9174739171152114,
+        "trajectory": 0.05762697905582703,
+        "snr": 0.28973801015741885,
+        "motion": 0.7222539942602453,
+        "morphology": 0.0,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    },
+    {
+      "tracklet_id": "TRK2-0002",
+      "detection_indices": [
+        16,
+        1885,
+        1997
+      ],
+      "obsids": [
+        "ztf_20180805400116_000549_zr_c06_o_q2",
+        "ztf_20180805404248_000549_zr_c06_o_q2",
+        "ztf_20180805418183_000549_zr_c06_o_q2"
+      ],
+      "mjds": [
+        58335.40028931108,
+        58335.40442131088,
+        58335.41848381097
+      ],
+      "ra_deg": [
+        355.2024740612688,
+        355.20245203943745,
+        355.2022527776521
+      ],
+      "dec_deg": [
+        11.328992733930155,
+        11.329098151539352,
+        11.330109757426616
+      ],
+      "sigma_arcsec": [
+        0.3721442737767229,
+        0.3670686058814952,
+        0.3821481408478102
+      ],
+      "mags": [
+        20.70241229682894,
+        20.702066640583222,
+        20.74778707394789
+      ],
+      "snrs": [
+        7.203678486243313,
+        8.083678928168364,
+        6.606201930928375
+      ],
+      "n_nights": 1,
+      "score": 26.657355453527103,
+      "status": "rejected_quality_gate",
+      "crossmatch": {
+        "horizons": {
+          "n_queried": 40,
+          "failures": [],
+          "best": {
+            "designation": "2016 GW342",
+            "per_epoch_sep_arcsec": [
+              351.21216580762876,
+              351.1673357362588,
+              348.6975370578721
+            ],
+            "mean_sep_arcsec": 350.35901286725317,
+            "max_sep_arcsec": 351.21216580762876,
+            "chi2": 0.0004967281296541616,
+            "reduced_chi2": 0.0001241820324135404,
+            "accepted": false
+          },
+          "accepted": false
+        },
+        "mpc_cnd": {
+          "n_checked": 3,
+          "n_matches": 0,
+          "designations": [],
+          "matches": []
+        }
+      },
+      "provenance": {
+        "origin": "individual_exposures_v2",
+        "stationary_delta_chi2": 70.2082906756175
+      },
+      "fit": {
+        "degree": 1,
+        "ref_mjd": 58335.407731477644,
+        "tangent_ra_deg": 355.2980208543595,
+        "tangent_dec_deg": 11.208048108749686,
+        "xi0_arcsec": -337.55240386538566,
+        "eta0_arcsec": 436.9192495477819,
+        "dxi_dt_arcsec_per_day": -44.65410656962107,
+        "deta_dt_arcsec_per_day": 230.6640186243448,
+        "d2xi_dt2_arcsec_per_day2": 0.0,
+        "d2eta_dt2_arcsec_per_day2": 0.0,
+        "residual_rms_arcsec": 0.24416238082737746,
+        "chi2": 1.3102532867046728,
+        "dof": 2,
+        "reduced_chi2": 0.6551266433523364,
+        "static_chi2": 71.51854396232218,
+        "delta_chi2_static": 70.2082906756175,
+        "speed_arcsec_per_hour": 9.789439349641938,
+        "position_angle_deg": 349.0436729314111,
+        "acceleration_arcsec_per_day2": 0.0,
+        "max_point_residual_sigma": 0.8857916487162283,
+        "n_points": 3
+      },
+      "candidate_id": "NY002-F04-0003",
+      "gates_passed": false,
+      "failed_gates": [
+        "n_nights<2",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0,
+      "score_components": {
+        "nights": 0.25,
+        "detections": 0.5,
+        "astrometry": 0.8969367517475388,
+        "trajectory": 0.7816244522158878,
+        "snr": 0.11018392431216566,
+        "motion": 0.6234348608423503,
+        "morphology": 0.3333333333333333,
+        "known_elimination": 1.0,
+        "orbit": 0.0
+      },
+      "flags": [],
+      "orbit_summary": {
+        "attempted": false,
+        "plausible": false
+      }
+    }
+  ],
+  "elimination": [
+    {
+      "candidate_id": "NY002-F04-0001",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 3,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2016 GW342",
+      "horizons_best_mean_sep": 1136.7424020764686,
+      "horizons_best_reduced_chi2": 0.0013072378873361904,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F04-0002",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 0,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2016 GW342",
+      "horizons_best_mean_sep": 1136.7424020764686,
+      "horizons_best_reduced_chi2": 0.0013072378873361904,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    },
+    {
+      "candidate_id": "NY002-F04-0003",
+      "status": "rejected_quality_gate",
+      "n_detections": 3,
+      "n_exposures": 3,
+      "n_nights": 1,
+      "n_diff": 1,
+      "horizons_queried": 40,
+      "horizons_accepted": false,
+      "horizons_best_designation": "2016 GW342",
+      "horizons_best_mean_sep": 350.35901286725317,
+      "horizons_best_reduced_chi2": 0.0001241820324135404,
+      "cnd_matches": 0,
+      "cnd_designations": [],
+      "failed_gates": [
+        "n_nights<2",
+        "insufficient_difference_image_detections"
+      ],
+      "rank_score": 0.0
+    }
+  ]
+}

@@ -99,6 +99,22 @@ def test_cadence_selection_prefers_triplets():
     assert max(len(v) for v in nights.values()) == 3
 
 
+def test_high_cadence_selection_clusters_usable_nights():
+    from astra.selection.field_selection import select_high_cadence_exposures
+    recs = []
+    # 4 clustered nights with triplets + 2 isolated pair-only nights far away.
+    for base in (58200.2, 58205.2, 58210.2, 58215.2):
+        for k in range(3):
+            recs.append(_rec(base + (k * 20.0) / 1440.0, len(recs)))
+    for base in (58400.2, 58410.2):
+        for k in range(2):
+            recs.append(_rec(base + (k * 20.0) / 1440.0, len(recs)))
+    chosen = select_high_cadence_exposures(recs, max_exposures=12, max_nights=4)
+    nights = sorted({int(np.floor(r.mid_exposure_mjd - 0.5)) for r in chosen})
+    assert len(nights) <= 4
+    assert max(nights) - min(nights) <= 20
+
+
 def test_cross_night_iod_recovery():
     from astra.orbit.kepler import predict_topocentric
     from astra.tracking.cross_night import solve_cross_night_orbit
