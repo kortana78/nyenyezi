@@ -81,15 +81,20 @@ def eliminate(c: dict[str, Any], elements) -> dict[str, Any]:
         cnd["matches"] = matches[:10]
     except Exception as exc:  # noqa: BLE001
         cnd["error"] = str(exc)
-    # ITF designations start with '/' or letter+digits temporary code; only a
-    # match to an official numbered/provisional designation implies known object.
+    # CND against the MPC archive always returns each ITF observation itself.
+    # Only matches to *different* records (official numbered/provisional
+    # designations) or an authoritative Horizons match identify a known object.
+    input_lines = {str(line).strip() for line in lines}
     official_cnd = [m for m in cnd["matches"]
-                    if not str(m).strip().startswith("/")]
+                    if str(m).strip() not in input_lines]
+    cnd["n_official_designation_matches"] = len(official_cnd)
+    cnd["official_matches"] = official_cnd[:10]
     return {
         "horizons": {"n_queried": n_queried, "accepted": best_known is not None,
                      "best": best_known},
         "cnd": cnd,
-        "status": "known_object" if (best_known or official_cnd) else "unmatched_itf_link",
+        "status": "known_object" if (best_known or official_cnd)
+                  else "unmatched_itf_link_needs_authoritative_mpc_check",
     }
 
 

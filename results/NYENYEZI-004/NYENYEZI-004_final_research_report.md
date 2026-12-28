@@ -5,6 +5,7 @@
 **Date:** 2026-12-28  
 **Repository:** https://github.com/kortana78/nyenyezi (branch `main`)  
 **Code version audited:** working tree on commit `d9978ae23680f9b758b2ac43f9207e684e6f0e4d` plus uncommitted NYENYEZI-003 artefacts documented below; `pytest -q` → **34 passed**.  
+**Addendum (2026-12-28):** the ITF-only computation subsequently **completed**, yielding 3 unmatched three-night candidate moving objects. See `results/NYENYEZI-004/NYENYEZI-004_addendum_itf_only_completion.md`; Sections C, D.3 and I below reflect the completed result.
 
 ---
 
@@ -63,7 +64,7 @@ The guiding rule throughout: **no candidate is promoted to a discovery on a mode
 | **1. Engineering achievements** | Reproducible ZTF ingestion, FITS/mask/SEP reduction, WCS astrometry, V2 association, SBDB/Horizons/CND elimination, resumable ITF downloader/parser, admissible-region orbit-first engine, provenance manifests, 34 passing tests | `astra/`, `scripts_*`, `tests/`, manifests |
 | **2. Computational experiments** | V2 ablation 16× purity at unchanged recall; orbit-first 1,018 seeds / 324,840 propagations; randomised null 0 candidates; ITF cross-reference 0 matches; 163,560-tracklet ITF catalogue built | `association_ablation.json`, `orbit_first_comparison.md`, `itf_index_summary.json` |
 | **3. Recovery of already-known asteroids** | ASTRA-001: 3/3 known (mean 0.517″); NYENYEZI-002 QC: 5 known objects / 10 detections (mean 0.407″, median 0.323″); faint V ≈ 21.3–21.4 recoveries | `validation_metrics.json`, `known_object_elimination_report.md` |
-| **4. Unconfirmed candidate associations** | **0** multi-night unmatched orbit links survived quality gates in ZTF fields; **0** cross-epoch ITF↔ZTF links. The pending ITF-only search logged **1 preliminary three-night link** at 250/2,521 pair attempts (177 pair orbits), with known-object elimination not yet performed — **not a candidate minor planet** | `candidate_catalogue.json`, `itf_cross_epoch_links.json`, `audit_pending_computation.json` |
+| **4. Unconfirmed candidate associations** | **0** multi-night unmatched orbit links in ZTF fields; **0** cross-epoch ITF↔ZTF links. The completed ITF-only search produced **3 unmatched three-night candidate moving objects** (RMS 0.112–0.319″, a = 2.12–2.29 au) that survived SBDB/Horizons elimination; CND hits are ITF self-matches only — **not candidate minor planets** | `candidate_catalogue.json`, `itf_cross_epoch_links.json`, `itf_only_eliminated.json`, `NYENYEZI-004_addendum_itf_only_completion.md` |
 | **5. Confirmed new discoveries** | **0. No new asteroid was confirmed.** No discovery is claimed, no ADES observations were prepared for submission, and no candidate dossiers or FITS cutouts were justified | all campaign reports |
 
 **Explicit statement:** NYENYEZI has **not** confirmed a new minor planet. Single-exposure difference detections and chance multi-epoch alignments are classified only as *unmatched detections*, never as discoveries.
@@ -88,7 +89,7 @@ Each seed pair generates **42–47** physical admissible hypotheses (ρ log-grid
 
 > O(n_seeds × nfev × E_epochs)
 
-with no cross-pair reuse when epoch sets differ. In `solve_cross_night_orbit` (up to 6 seeds × 120 nfev) this dominates wall time. This is the direct cause of the **pending** NYENYEZI-003 ITF-only computation: 2,521 phase-space pair candidates were generated in **5.8 s**, but the first 250 pair IOD attempts required **≈4,276 s CPU (~71 min, ≈17 s per pair)** and **~297 MB RSS**, yielding 177 pair orbits and 1 preliminary three-night link. At the remaining rate the full 2,521-pair pass would require many hours. The process (PID 20984, started 2026-12-27 21:55:53 UTC) was **intentionally left running and not terminated**; its state and complete stdout are preserved in `results/NYENYEZI-004/audit_pending_computation.json`. Third-night corroboration adds a second scaling wall: for each pair orbit with RMS ≤ 0.8″, `scripts_nyenyezi003_itf_only_search.py` evaluates topocentric ephemerides over up to ~tens of thousands of candidate tracklet epochs (O(N_tracklets) per passing pair) before a batch KD-tree lookup.
+with no cross-pair reuse when epoch sets differ. In `solve_cross_night_orbit` (up to 6 seeds × 120 nfev) this dominates wall time. This is the direct cause of the **3.44-hour runtime** of the NYENYEZI-003 ITF-only computation: 2,521 phase-space pair candidates were generated in **5.8 s**, but all 2,521 pair IOD attempts required **12,368.9 s (≈4.9 s per pair, ~297 MB RSS)** and produced 325 qualifying pair orbits and 3 three-night links. Its complete stdout is preserved in `results/NYENYEZI-004/itf_only_computation_stdout.log`. Third-night corroboration adds a second scaling wall: for each pair orbit with RMS ≤ 0.8″, `scripts_nyenyezi003_itf_only_search.py` evaluates topocentric ephemerides over up to ~tens of thousands of candidate tracklet epochs (O(N_tracklets) per passing pair) before a batch KD-tree lookup.
 
 ### D.4 Catalogue size and memory/I/O
 
@@ -102,7 +103,7 @@ Our Bayesian uncertainty treatment is **importance weighting over a fixed ~45-po
 
 ### D.6 Trade-offs, and intractable vs merely under-resourced
 
-Exhaustive tracklet-to-tracklet linking scales as O(N²) in pairwise comparisons and O(N³) in classical survey movers (MOPS; Holman et al. 2018). That exhaustive strategy is **fundamentally intractable** at ITF/survey scale. Our pending ITF-only search is **under-resourced and unoptimised, not fundamentally intractable**: HelioLinC (Holman et al. 2018) transforms tracklets to heliocentric state hypotheses at a common epoch and clusters them in O(N log N), and compiled C++ implementations (HelioLinc3D) process millions of tracklets. The present Python/Astropy implementation lacks heliocentric common-epoch clustering, compiled ephemeris kernels, checkpointing, and parallel execution — all of which are required before the 163,560-tracklet catalogue can be searched to completion.
+Exhaustive tracklet-to-tracklet linking scales as O(N²) in pairwise comparisons and O(N³) in classical survey movers (MOPS; Holman et al. 2018). That exhaustive strategy is **fundamentally intractable** at ITF/survey scale. Our completed ITF-only search (3.44 h for 20,000 primary seeds / 2,521 pair candidates) is **under-resourced and unoptimised, not fundamentally intractable**: HelioLinC (Holman et al. 2018) transforms tracklets to heliocentric state hypotheses at a common epoch and clusters them in O(N log N), and compiled C++ implementations (HelioLinc3D) process millions of tracklets. The present Python/Astropy implementation lacks heliocentric common-epoch clustering, compiled ephemeris kernels, checkpointing, and parallel execution — all of which are required before the full 163,560-tracklet catalogue (not just 20,000 sampled primary seeds) can be searched routinely.
 
 ### D.7 Attribution of limitations
 
@@ -133,7 +134,7 @@ More compute alone would **not** guarantee discovery: without wider sky coverage
 - **Cadence and sensitivity:** 14–15 individual exposures per field spread over ~1–2 years, usually 2–3 exposures per night; real faint known asteroids at V ≈ 21.3–21.8 are detected at difference-image SNR ≈ 3.2–6.6, where centroid scatter approaches the 0.35″ systematic floor. Multi-night linking therefore requires near-optimal astrometry and association.
 - **Association uncertainty:** admissible-regionrange/range-rate degeneracy from a 10-minute arc grows to hundreds of arcseconds after 1–3 days; gates wide enough to retain genuine orbits admit many random difference-image sources. Our strict sub-arcsecond, ≥3-night, ≥5-detection acceptance criteria suppress chance alignments but, as injection tests show, also reject genuine objects.
 - **Known-object elimination:** demonstrably functional (5 known objects recovered at 0.407″ mean; 1,517,131 SBDB elements + Horizons + CND), so surviving candidates — had any existed — would have been distinguishable from known minor planets, subject to the caveat that our 2018–2019 ZTF frames are absent from the published MPC observation archive (0 CND matches).
-- **Computational constraints:** the ITF-only 163,560-tracklet linkage remains unfinished on this hardware; broader cross-survey linking and injection-calibrated completeness curves require algorithmic and computational upgrades described in `docs/NYENYEZI_FUTURE_ROADMAP.md`.
+- **Computational constraints:** the ITF-only search sampled 20,000 of 163,560 tracklets in 3.44 h and found 3 unmatched three-night candidate moving objects; full-catalogue cross-survey linking and injection-calibrated completeness curves require algorithmic and computational upgrades described in `docs/NYENYEZI_FUTURE_ROADMAP.md`.
 
 ---
 
@@ -161,9 +162,9 @@ More compute alone would **not** guarantee discovery: without wider sky coverage
 
 ---
 
-## I. Pending computation status (preserved)
+## I. ITF-only computation: preserved and completed (addendum)
 
-`scripts_nyenyezi003_itf_only_search.py --max-seeds 20000 --max-pairs 30000` (PID 20984, started 2026-12-27 21:55:53 UTC) was **still running** at audit close (2026-12-27 23:08 UTC: 4,276.2 s CPU, 297 MB RSS). With 163,560 tracklets loaded, 20,000 primary seeds, and 2,521 phase-space pair candidates generated in 5.8 s, it reached its first checkpoint at **2026-12-28 01:06:11 local: 250/2,521 IOD attempts, 177 pair orbits, 1 preliminary three-night link**. It was **not terminated**. Full captured stdout, command line, creation time, CPU and memory are preserved in `results/NYENYEZI-004/audit_pending_computation.json`. The single preliminary three-night link has **not** undergone known-object elimination (`scripts_nyenyezi003_eliminate_itf_candidates.py`) and is **not** a candidate minor planet; its fate and any remaining links must be recorded as a separate addendum.
+The NYENYEZI-003 ITF-only search was intentionally left running at audit close and **completed** at 2026-12-28 03:21:26 local after **12,368.9 s** with **325 pair orbits and 3 three-night links** (RMS 0.112–0.319″). Authoritative SBDB/Horizons elimination (12 queries per link) accepted **0 known objects**; MPC CND returned only exact self-matches to the published ITF observations. The three links are classified strictly as `candidate_moving_object` (level 2/5), with dossiers and trajectory plots in `results/NYENYEZI-004/dossiers/`. Full details: `results/NYENYEZI-004/NYENYEZI-004_addendum_itf_only_completion.md`; complete stdout: `itf_only_computation_stdout.log`; status JSON: `audit_pending_computation.json`. **No discovery is claimed.**
 
 ---
 

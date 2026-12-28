@@ -90,9 +90,9 @@ For a same-night pair, the transverse angular rate ω is inferred from the two d
 | ITF cross-reference | 135,913 ZTF detections vs ITF near-field: 0 CND matches; 187 ITF tracklets tested for cross-epoch links: 0 corroborated |
 | Orbit-first field search | 1,018 seeds, 324,840 admissible propagations → 0 candidates; randomised null (2 fields) → 0 candidates |
 | Injection recovery (corrected engine) | 0/6 full recoveries at `max_iod=40` in field-05 confusion |
-| ITF-only cross-night search (pending) | 250/2,521 pair attempts logged 177 pair orbits and **1 preliminary three-night link**; known-object elimination not yet performed |
+| ITF-only cross-night search (completed) | 2,521 pair attempts → 325 pair orbits and **3 unmatched three-night links** (RMS 0.112–0.319″, a = 2.12–2.29 au); 36 Horizons queries rejected all known-object shortlists; CND hits were ITF self-matches only |
 
-**Discovery status: zero confirmed new asteroids, zero candidate minor planets, zero independently corroborated candidates.** The single preliminary three-night ITF-only link is an unconfirmed association pending authoritative elimination.
+**Discovery status: zero confirmed new asteroids, zero candidate minor planets, zero independently corroborated candidates.** The three unmatched three-night ITF-only links are `candidate_moving_object` (level 2/5), pending authoritative MPC database cross-checking and precovery (`results/NYENYEZI-004/NYENYEZI-004_addendum_itf_only_completion.md`).
 
 ---
 
@@ -102,7 +102,7 @@ On an Intel Core i5-8250U (8 logical CPUs, 8 GB RAM, ~6 GB free disk):
 
 - **Association combinatorics:** unfiltered pair generation is O(N²) in per-exposure detections; 3-point linear association over 83,018 detections yielded 3,730 chance alignments (0.027% purity). V2 caps seed proliferation per velocity bin.
 - **Admissible-region propagation:** 42–47 hypotheses per seed propagated to E epochs (O(H·E)); 324,840 propagations across 9 fields required ~241 s CPU (12.8–58.2 s per field).
-- **Orbit-fit / ephemeris bottleneck:** 6-parameter `least_squares` calls invoke Astropy Earth/Sun barycentric and observatory GCRS calculations per residual evaluation with no cross-epoch cache reuse; cost scales approximately as O(n_seeds × nfev × E). The ITF-only 163,560-tracklet search generated 2,521 phase-space pair candidates in 5.8 s, but its first 250 pair IOD attempts required ≈4,276 s CPU (~17 s per pair) and yielded 177 pair orbits and 1 preliminary three-night link; the run remains intentionally active and is documented in `results/NYENYEZI-004/audit_pending_computation.json`.
+- **Orbit-fit / ephemeris bottleneck:** 6-parameter `least_squares` calls invoke Astropy Earth/Sun barycentric and observatory GCRS calculations per residual evaluation with no cross-epoch cache reuse; cost scales approximately as O(n_seeds × nfev × E). The ITF-only search generated 2,521 phase-space pair candidates in 5.8 s, but all 2,521 pair IOD attempts required **12,368.9 s (3.44 h, ≈4.9 s/pair)** and yielded 325 pair orbits and 3 three-night links (`results/NYENYEZI-004/itf_only_computation_stdout.log`).
 - **Catalogue and memory:** ITF streaming peaked near 550 MB RSS; 1,517,131 SBDB elements required 73.9 s for a single 5° field-cone propagation over 15 epochs.
 - **Bandwidth and I/O:** IRSA cutout service degraded under concurrency (HTTP 503/IncompleteRead) and was serialised with 0.6 s throttling; the 129 MB ITF single stream at ~0.06 MB/s was reduced to ~4 min using 12 parallel Range requests. A user-imposed <200 MB cap stopped fields 10–15 ingestion.
 - **Intractable versus under-resourced:** exhaustive O(N²)–O(N³) linking is fundamentally intractable at ITF scale (Holman et al. 2018). Our pending calculation is **under-resourced and unoptimised**, not fundamentally impossible: heliocentric common-epoch clustering (HelioLinC, O(N log N)), compiled ephemeris kernels, and checkpointing address the measured bottlenecks.

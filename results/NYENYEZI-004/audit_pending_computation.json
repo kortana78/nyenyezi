@@ -1,14 +1,31 @@
 ﻿{
-    "audit_utc":  "2026-12-27T23:08:08.9354669Z",
-    "process_id":  20984,
-    "process_running":  true,
-    "command_line":  "python scripts_nyenyezi003_itf_only_search.py --max-seeds 20000 --max-pairs 30000",
-    "creation_utc":  "2026-12-27T21:55:53.5332940Z",
-    "cpu_seconds":  4276.2,
-    "working_set_bytes":  296542208,
-    "stdout_log":  "C:\\Users\\MASAUTSO KAIMFA\\.local\\share\\opencode\\shell\\18cc8a4f0c8dd11e6f33d3e80d8baaa92fab7fd7\\sh_2b980c278001vPSjY6RrfAScU6.out",
-    "stdout_lines":  "2026-12-27 23:55:59,108 INFO Loaded 163560 ITF tracklets (3+ obs: 154708)\r\n2026-12-27 23:55:59,192 INFO Primary seeds: 20000, secondary pool: 163343\r\n2026-12-27 23:56:03,913 INFO Phase-space pair candidates: 2521 in 5.8s\r\n2026-12-28 01:06:11,511 INFO ITF-only: 250/2521 IOD attempts, 177 pair orbits, 1 3-night links\r\n",
-    "checkpoint":  "2026-12-28 01:06:11: 250/2521 IOD attempts, 177 pair orbits, 1 preliminary 3-night link",
-    "status":  "PENDING - intentionally left running, not terminated",
-    "note":  "One preliminary three-night ITF-only link found at 250/2521 attempts; it requires authoritative known-object elimination before any candidacy claim. Rate: ~250 attempts / 4300 s CPU (~17 s per pair)."
+    "audit_utc": "2026-12-28T03:30:00Z",
+    "process_id": 20984,
+    "process_running": false,
+    "status": "COMPLETED - final output preserved in results/NYENYEZI-003/itf_only_candidates.json and results/NYENYEZI-004/itf_only_computation_stdout.log",
+    "command_line": "python scripts_nyenyezi003_itf_only_search.py --max-seeds 20000 --max-pairs 30000",
+    "creation_utc": "2026-12-27T21:55:53.5332940Z",
+    "completion_local": "2026-12-28 03:21:26,973",
+    "elapsed_s": 12368.9,
+    "final_counters": {
+        "n_primary": 20000,
+        "n_secondary": 163343,
+        "n_pair_candidates": 2521,
+        "n_iod_attempts": 2521,
+        "n_pair_orbit_ok": 325,
+        "n_three_night_links": 3
+    },
+    "checkpoints": [
+        "250/2521: 177 pair orbits, 1 three-night link (01:06:11)",
+        "500/2521: 221 pair orbits, 2 three-night links (01:33:59)",
+        "1000/2521: 261 pair orbits, 3 three-night links (02:08:11)",
+        "2500/2521: 325 pair orbits, 3 three-night links (03:21:26)"
+    ],
+    "three_night_links": [
+        {"designations": ["P10MLef", "P10MV1u", "P10MPx3"], "obscodes": ["F51", "F51", "F51"], "rms_arcsec": 0.1118, "a_au": 2.1178, "e": 0.1611},
+        {"designations": ["C0WPUF2", "P10S2bP", "P10Ruly"], "obscodes": ["G96", "F51", "F51"], "rms_arcsec": 0.3175, "a_au": 2.2946, "e": 0.1006},
+        {"designations": ["C12E902", "P20SX5J", "P20TEsN"], "obscodes": ["G96", "F52", "F52"], "rms_arcsec": 0.3190, "a_au": 2.2266, "e": 0.1966}
+    ],
+    "stdout_log": "results/NYENYEZI-004/itf_only_computation_stdout.log",
+    "note": "Three preliminary three-night ITF-only links require authoritative known-object elimination (scripts_nyenyezi003_eliminate_itf_candidates.py) before any candidacy claim. Mean throughput ~4.9 s/pair IOD attempt; full run 3.44 h."
 }

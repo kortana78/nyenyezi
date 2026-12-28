@@ -292,7 +292,17 @@ Lead: Isaac Kaimfa. All entries record actual actions and measured outcomes.
   125,559 F51 Pan-STARRS; median linear RMS **0.108″**, median speed
   0.222°/day) and ran phase-space pair selection + two-body orbit
   determination + third-night corroboration (`scripts_nyenyezi003_itf_only_search.py`).
-* **Honest status:** no candidate moving object, no dossiers or ADES rows
-  justified. Next genuine discovery attempt requires wider-sky ITF/ZTF
-  tracklet linkage over the full ITF catalogue with a higher-completeness
-  HelioLinC-style association stage.
+* **Honest status (audit close) and addendum:** no candidate moving object was
+  initially justified; the ITF-only 20,000-seed search was intentionally left
+  running and preserved. It **completed** at 2026-12-28 03:21:26 local after
+  12,368.9 s: 2,521 IOD attempts → 325 pair orbits → **3 unmatched three-night
+  links** (NY003-ITF-L01/L02/L03; RMS 0.112–0.319″, a = 2.12–2.29 au). 36
+  JPL Horizons queries rejected all known-object shortlists; MPC CND returned
+  only exact self-matches to the published ITF observations (an initial
+  classification bug that treated these as known objects was corrected).
+  The three links are strictly `candidate_moving_object` (level 2/5), with
+  dossiers and trajectory plots in `results/NYENYEZI-004/dossiers/` and full
+  details in `NYENYEZI-004_addendum_itf_only_completion.md`. They require
+  authoritative MPC database cross-checking and precovery; **no discovery is
+  claimed**. Next campaign also requires wider-sky linkage with a
+  higher-completeness HelioLinC-style association stage.

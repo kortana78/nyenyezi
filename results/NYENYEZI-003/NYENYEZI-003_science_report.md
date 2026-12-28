@@ -92,11 +92,13 @@ Investigated from cached IRSA metadata (no new downloads):
   full recoveries. The engine is deliberately high-specificity; at sparse
   2-exposure/night cadence its completeness under dense confusion is
   limited, so a null result cannot exclude all unknown objects.
-- ITF-only tracklet catalogue: 0 primary seeds,
-  0 phase-space pair candidates,
-  0 pair-orbit solutions,
-  **0 three-night links**;
-  known-object elimination left 0 unmatched links.
+- ITF-only tracklet catalogue: 20,000 primary seeds,
+  2,521 phase-space pair candidates,
+  325 pair-orbit solutions,
+  **3 three-night links** (completed 2026-12-28 after 12,368.9 s; see
+  `results/NYENYEZI-004/NYENYEZI-004_addendum_itf_only_completion.md`);
+  SBDB/Horizons elimination accepted 0 known objects, leaving 3
+  `candidate_moving_object` links pending authoritative MPC cross-check.
 - Tracklet-first baseline (NYENYEZI-002): 16× purity gain on ASTRA-001;
   on fields 01–09: 95 V2 tracklets,
   938 pair-IOD

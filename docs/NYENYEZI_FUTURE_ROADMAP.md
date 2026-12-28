@@ -48,7 +48,9 @@ The highest-priority unresolved problem is **demonstrated completeness**: after 
    - Move from narrow 0.56 deg² cutouts toward full ZTF quadrant catalogues or public alert/detection releases; record exact sky-area and cadence coverage per experiment.
 3. **Investigate ATLAS and Pan-STARRS.**
    - Use ATLAS (Tonry et al. 2018) and Pan-STARRS1 DR2 (Chambers et al. 2016) for independent-epoch detections and precovery; build observatory-specific topocentric corrections and astrometric error models.
-4. **Explore cross-survey precovery and follow-up.**
+4. **Resolve the three existing ITF-only candidate moving objects first.**
+   - Query the current MPC database / MPChecker for `NY003-ITF-L01/L02/L03` (`results/NYENYEZI-004/dossiers/`) to determine whether their ITF tracklets have since been linked to official designations; only then attempt precovery or follow-up.
+5. **Explore cross-survey precovery and follow-up.**
    - Propagate preliminary orbits backward and forward with uncertainty envelopes (`astra/validation/precovery.py`, `cross_survey.py`) to seek archival confirmations before any MPC submission.
 
 ---

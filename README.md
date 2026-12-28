@@ -35,7 +35,7 @@
 
 - **No previously unreported asteroid was confirmed**; no candidate minor planet or independently corroborated candidate passed the quality gates.
 - The corrected orbit-first engine recovered **0/6** synthetic in-field injections at its fast setting (`results/NYENYEZI-003/validation_injection_multiseed.json`); it is high-specificity with **unproven completeness**.
-- An ITF-only cross-night orbit search over 163,560 tracklets remains **pending** on available CPU (at 250/2,521 pair attempts it logged 1 preliminary three-night link, not yet eliminated against known objects); it is preserved and documented rather than claimed as a result.
+- The ITF-only cross-night search **completed** (3.44 h, 2,521 pair attempts) and found **3 unmatched three-night candidate moving objects** with 0.112–0.319″ orbit residuals; 36 JPL Horizons queries rejected known-object shortlists and MPC CND returned only ITF self-matches. These require authoritative MPC database cross-checking and precovery; see `results/NYENYEZI-004/dossiers/` and `NYENYEZI-004_addendum_itf_only_completion.md`.
 
 ## Why computational limits matter
 
@@ -71,7 +71,8 @@ Configurations are in `configs/` (campaign seed `20260411`); random seeds for nu
 | Persistent research log / decisions | `docs/research_log.md` |
 | NYENYEZI-002 campaign report | `results/NYENYEZI-002/campaign_report.md` |
 | NYENYEZI-003 science report & orbit-first comparison | `results/NYENYEZI-003/NYENYEZI-003_science_report.md`, `orbit_first_comparison.md` |
-| Pending computation audit | `results/NYENYEZI-004/audit_pending_computation.json` |
+| ITF-only completion addendum & dossiers | `results/NYENYEZI-004/NYENYEZI-004_addendum_itf_only_completion.md`, `results/NYENYEZI-004/dossiers/` |
+| Completed computation audit & log | `results/NYENYEZI-004/audit_pending_computation.json`, `itf_only_computation_stdout.log` |
 
 ## Licence
 

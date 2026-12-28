@@ -1,0 +1,65 @@
+[
+  {
+    "candidate_id": "NY003-ITF-L01",
+    "designations": [
+      "P10MLef",
+      "P10MV1u",
+      "P10MPx3"
+    ],
+    "obscodes": [
+      "F51",
+      "F51",
+      "F51"
+    ],
+    "nights": 3,
+    "rms_arcsec": 0.1117786391776429,
+    "a_au": 2.117825590960292,
+    "e": 0.16111842769506352,
+    "horizons_accepted": false,
+    "official_cnd_matches": 0,
+    "status": "candidate_moving_object",
+    "dossier": "results\\NYENYEZI-004\\dossiers\\NY003-ITF-L01.md"
+  },
+  {
+    "candidate_id": "NY003-ITF-L02",
+    "designations": [
+      "C0WPUF2",
+      "P10S2bP",
+      "P10Ruly"
+    ],
+    "obscodes": [
+      "G96",
+      "F51",
+      "F51"
+    ],
+    "nights": 3,
+    "rms_arcsec": 0.31745556736303265,
+    "a_au": 2.2945548536981146,
+    "e": 0.10064194199636253,
+    "horizons_accepted": false,
+    "official_cnd_matches": 0,
+    "status": "candidate_moving_object",
+    "dossier": "results\\NYENYEZI-004\\dossiers\\NY003-ITF-L02.md"
+  },
+  {
+    "candidate_id": "NY003-ITF-L03",
+    "designations": [
+      "C12E902",
+      "P20SX5J",
+      "P20TEsN"
+    ],
+    "obscodes": [
+      "G96",
+      "F52",
+      "F52"
+    ],
+    "nights": 3,
+    "rms_arcsec": 0.31895651194747665,
+    "a_au": 2.226590503296843,
+    "e": 0.1966021421660059,
+    "horizons_accepted": false,
+    "official_cnd_matches": 0,
+    "status": "candidate_moving_object",
+    "dossier": "results\\NYENYEZI-004\\dossiers\\NY003-ITF-L03.md"
+  }
+]
